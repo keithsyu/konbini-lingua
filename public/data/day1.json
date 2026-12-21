@@ -56,7 +56,11 @@
           "prompt": "哪个片假名右上角带着小圆圈，发出爆破音 pa（如护照）？",
           "audioId": "pa",
           "audioText": "パ",
-          "options": ["と", "こ", "パ"],
+          "options": [
+            "と",
+            "こ",
+            "パ"
+          ],
           "answer": "パ",
           "feedback": "答对了！看到右上角小圆圈就发清脆的 p 音，パスポート（护照）一下就能认出。"
         }
@@ -69,13 +73,13 @@
           "bg_image": "/assets/bg/day1/gate_jetbridge.jpg",
           "speaker": "✈️",
           "speechText": "到着だ！",
-          "scene_note": "舱门打开，你走出廊桥踏入国际航站楼，窗外暮色深沉。",
+          "scene_note": "舱门打开，你走出廊桥踏入明亮的国际航站楼，窗外晴空万里。",
           "hotspots": [
             {
               "id": "spot_plane",
               "tokenId": "jp_hikouki",
-              "x": 26,
-              "y": 58,
+              "x": 20,
+              "y": 55,
               "icon": "✈️",
               "text": "飛行機",
               "reading": "ひこうき · hikouki",
@@ -86,8 +90,8 @@
             {
               "id": "spot_transfer",
               "tokenId": "jp_noritsugi",
-              "x": 44,
-              "y": 27,
+              "x": 62,
+              "y": 26,
               "icon": "🪧",
               "text": "乗り継ぎ",
               "reading": "のりつぎ · noritsugi",
@@ -126,7 +130,9 @@
               "gloss": "去入境审查",
               "scene_note": "你避开转机通道，跟着到达指示牌迈入航站楼走廊。",
               "insight": "「入国（入境）」+「審査（审查）」+「へ（朝向）」，出国第一关必认的四个汉字。",
-              "unlockTokenIds": ["jp_touchaku"],
+              "unlockTokenIds": [
+                "jp_touchaku"
+              ],
               "nextNodeId": "hallway"
             }
           ]
@@ -143,8 +149,8 @@
             {
               "id": "spot_sign",
               "tokenId": "jp_nyuukoku",
-              "x": 37,
-              "y": 27,
+              "x": 35,
+              "y": 36,
               "icon": "🛂",
               "text": "入国審査",
               "reading": "にゅうこくしんさ · nyuukoku shinsa",
@@ -155,8 +161,8 @@
             {
               "id": "spot_toilet",
               "tokenId": "jp_toire",
-              "x": 58,
-              "y": 53,
+              "x": 56,
+              "y": 55,
               "icon": "🚻",
               "text": "トイレ",
               "reading": "toire",
@@ -203,7 +209,10 @@
               "gloss": "直走",
               "scene_note": "沿着自动人行道一路直走，前面就是入境大厅填表台。",
               "insight": "「まっすぐ（笔直）」+「行く（走）」，问路时最常听到的高频短语。",
-              "unlockTokenIds": ["jp_nyuukoku", "jp_kochira"],
+              "unlockTokenIds": [
+                "jp_nyuukoku",
+                "jp_kochira"
+              ],
               "nextNodeId": "desk"
             }
           ]
@@ -221,8 +230,8 @@
             {
               "id": "passport",
               "tokenId": "jp_pasupoto",
-              "x": 18,
-              "y": 71,
+              "x": 23,
+              "y": 74,
               "icon": "📕",
               "text": "パスポート",
               "reading": "pasupooto",
@@ -233,8 +242,8 @@
             {
               "id": "card",
               "tokenId": "jp_card",
-              "x": 37,
-              "y": 62,
+              "x": 38,
+              "y": 66,
               "icon": "📄",
               "text": "入国カード",
               "reading": "にゅうこくかーど · nyuukoku kaado",
@@ -246,8 +255,8 @@
             {
               "id": "pen",
               "tokenId": "jp_pen",
-              "x": 43,
-              "y": 42,
+              "x": 44,
+              "y": 40,
               "icon": "🖊️",
               "text": "ペン",
               "reading": "pen",
@@ -257,7 +266,7 @@
               "id": "qrcode",
               "tokenId": "jp_qr",
               "x": 55,
-              "y": 57,
+              "y": 59,
               "icon": "📱",
               "text": "QRコード",
               "reading": "kyuuaaru koodo",
@@ -305,7 +314,10 @@
               "gloss": "请借我一支笔",
               "scene_note": "你向旁边的工作人员借了支笔，飞快填完入境卡。",
               "insight": "「貸す（借出）」+「てください（请……）」，出外借笔、借充电器都能套用「〜を貸してください」。",
-              "unlockTokenIds": ["jp_pasupoto", "jp_card"],
+              "unlockTokenIds": [
+                "jp_pasupoto",
+                "jp_card"
+              ],
               "nextNodeId": "queue_lane"
             },
             {
@@ -317,7 +329,10 @@
               "gloss": "准备好了",
               "scene_note": "手机里的二维码和护照都已就绪，你走向排队区。",
               "insight": "汉字「準備」+「できました（做好了）」，表示已经准备妥当。",
-              "unlockTokenIds": ["jp_pasupoto", "jp_card"],
+              "unlockTokenIds": [
+                "jp_pasupoto",
+                "jp_card"
+              ],
               "nextNodeId": "queue_lane"
             }
           ]
@@ -334,8 +349,8 @@
             {
               "id": "spot_citizen_lane",
               "tokenId": "jp_nihonjin",
-              "x": 17,
-              "y": 31,
+              "x": 24,
+              "y": 33,
               "icon": "🔵",
               "text": "日本人",
               "reading": "にほんじん · nihonjin",
@@ -346,7 +361,7 @@
             {
               "id": "spot_foreign_lane",
               "tokenId": "jp_gaikokujin",
-              "x": 35,
+              "x": 43,
               "y": 35,
               "icon": "🟠",
               "text": "外国人",
@@ -403,7 +418,10 @@
               "gloss": "在这里排队吗？",
               "scene_note": "你指了指橙红色通道的隔离带，礼貌地向引导员确认。",
               "insight": "「ここ（这里）」+「並ぶ（排队）」+「ますか（吗）」，怕排错队时一句话就能确认。",
-              "unlockTokenIds": ["jp_gaikokujin", "jp_reen"],
+              "unlockTokenIds": [
+                "jp_gaikokujin",
+                "jp_reen"
+              ],
               "nextNodeId": "queue_ready"
             }
           ]
@@ -462,7 +480,9 @@
               "gloss": "明白了，谢谢！",
               "scene_note": "你握紧护照排进队伍，准备迎接下一关的入境审查！",
               "insight": "「分かる（明白）」的礼貌过去形「分かりました」，表示“我听懂了/明白了”。",
-              "unlockTokenIds": ["jp_youi"],
+              "unlockTokenIds": [
+                "jp_youi"
+              ],
               "nextNodeId": "COMPLETED"
             }
           ]
@@ -520,7 +540,11 @@
           "prompt": "哪个字母发音时需要“上牙轻咬下唇吹气”（如 Foreign 外国人通道）？",
           "audioId": "f",
           "audioText": "fuh",
-          "options": ["p", "f", "l"],
+          "options": [
+            "p",
+            "f",
+            "l"
+          ],
           "answer": "f",
           "feedback": "答对了！记住上牙轻咬下唇发 f，马上就能认出 Foreign Passports 通道。"
         }
@@ -533,13 +557,13 @@
           "bg_image": "/assets/bg/day1/gate_jetbridge.jpg",
           "speaker": "✈️",
           "speechText": "We arrived!",
-          "scene_note": "舱门打开，你走出廊桥踏入国际航站楼，窗外暮色深沉。",
+          "scene_note": "舱门打开，你走出廊桥踏入明亮的国际航站楼，窗外晴空万里。",
           "hotspots": [
             {
               "id": "spot_plane",
               "tokenId": "en_plane",
-              "x": 26,
-              "y": 58,
+              "x": 20,
+              "y": 55,
               "icon": "✈️",
               "text": "airplane",
               "reading": "/ˈerpleɪn/",
@@ -550,8 +574,8 @@
             {
               "id": "spot_transfer",
               "tokenId": "en_transfer",
-              "x": 44,
-              "y": 27,
+              "x": 62,
+              "y": 26,
               "icon": "🪧",
               "text": "Transfer",
               "reading": "/ˈtrænsfɜːr/",
@@ -590,7 +614,9 @@
               "gloss": "跟着“到达”走",
               "scene_note": "你避开转机通道，跟着到达指示牌迈入航站楼走廊。",
               "insight": "follow（跟随）+ Arrivals（到达区），下飞机认准 Arrivals 标志走就绝不会迷路。",
-              "unlockTokenIds": ["en_arrived"],
+              "unlockTokenIds": [
+                "en_arrived"
+              ],
               "nextNodeId": "hallway"
             }
           ]
@@ -607,8 +633,8 @@
             {
               "id": "spot_sign",
               "tokenId": "en_immigration",
-              "x": 37,
-              "y": 27,
+              "x": 35,
+              "y": 36,
               "icon": "🛂",
               "text": "Immigration",
               "reading": "/ˌɪmɪˈɡreɪʃən/",
@@ -619,8 +645,8 @@
             {
               "id": "spot_toilet",
               "tokenId": "en_restroom",
-              "x": 58,
-              "y": 53,
+              "x": 56,
+              "y": 55,
               "icon": "🚻",
               "text": "Restroom",
               "reading": "/ˈrestruːm/",
@@ -669,7 +695,10 @@
               "gloss": "直走",
               "scene_note": "沿着自动人行道一路直走，前面就是入境大厅填表台。",
               "insight": "straight 里的 gh 不发音，直接记成“直直往前走”。",
-              "unlockTokenIds": ["en_immigration", "en_thisway"],
+              "unlockTokenIds": [
+                "en_immigration",
+                "en_thisway"
+              ],
               "nextNodeId": "desk"
             }
           ]
@@ -687,8 +716,8 @@
             {
               "id": "passport",
               "tokenId": "en_passport",
-              "x": 18,
-              "y": 71,
+              "x": 23,
+              "y": 74,
               "icon": "📕",
               "text": "passport",
               "reading": "/ˈpæspɔːrt/",
@@ -700,8 +729,8 @@
             {
               "id": "card",
               "tokenId": "en_card",
-              "x": 37,
-              "y": 62,
+              "x": 38,
+              "y": 66,
               "icon": "📄",
               "text": "arrival card",
               "reading": "/əˈraɪvəl kɑːrd/",
@@ -713,8 +742,8 @@
             {
               "id": "pen",
               "tokenId": "en_pen",
-              "x": 43,
-              "y": 42,
+              "x": 44,
+              "y": 40,
               "icon": "🖊️",
               "text": "pen",
               "reading": "/pen/",
@@ -724,7 +753,7 @@
               "id": "qrcode",
               "tokenId": "en_qr",
               "x": 55,
-              "y": 57,
+              "y": 59,
               "icon": "📱",
               "text": "QR code",
               "reading": "/ˌkjuː ˈɑːr koʊd/",
@@ -774,7 +803,10 @@
               "gloss": "我可以借一支笔吗？",
               "scene_note": "你向旁边的工作人员借了支笔，飞快填完入境卡。",
               "insight": "May I borrow...（我可以借一下……吗？）是极礼貌的借物万能句型。",
-              "unlockTokenIds": ["en_passport", "en_card"],
+              "unlockTokenIds": [
+                "en_passport",
+                "en_card"
+              ],
               "nextNodeId": "queue_lane"
             },
             {
@@ -786,7 +818,10 @@
               "gloss": "我都准备好了。",
               "scene_note": "手机里的二维码和护照都已就绪，你走向排队区。",
               "insight": "all set（全都就位）比 I am ready 更地道自然，老外常用来表示“搞定了/准备妥当”。",
-              "unlockTokenIds": ["en_passport", "en_card"],
+              "unlockTokenIds": [
+                "en_passport",
+                "en_card"
+              ],
               "nextNodeId": "queue_lane"
             }
           ]
@@ -803,8 +838,8 @@
             {
               "id": "spot_citizen_lane",
               "tokenId": "en_citizens",
-              "x": 17,
-              "y": 31,
+              "x": 24,
+              "y": 33,
               "icon": "🔵",
               "text": "Citizens",
               "reading": "/ˈsɪtɪzənz/",
@@ -815,7 +850,7 @@
             {
               "id": "spot_foreign_lane",
               "tokenId": "en_foreign",
-              "x": 35,
+              "x": 43,
               "y": 35,
               "icon": "🟠",
               "text": "Foreign",
@@ -866,7 +901,10 @@
               "gloss": "我在这里排队吗？",
               "scene_note": "你指了指橙红色通道的隔离带，礼貌地向引导员确认。",
               "insight": "line（一条线）+ up（排起来）= 排成一队，超直白的画面短语！",
-              "unlockTokenIds": ["en_foreign", "en_thislane"],
+              "unlockTokenIds": [
+                "en_foreign",
+                "en_thislane"
+              ],
               "nextNodeId": "queue_ready"
             }
           ]
@@ -909,7 +947,9 @@
               "gloss": "明白了，谢谢你！",
               "scene_note": "你握紧护照排进队伍，准备迎接下一关的入境审查！",
               "insight": "Got it（拿到了/领会到了）是口语里最地道干脆的“明白了！”。",
-              "unlockTokenIds": ["en_have_ready"],
+              "unlockTokenIds": [
+                "en_have_ready"
+              ],
               "nextNodeId": "COMPLETED"
             }
           ]
@@ -967,7 +1007,11 @@
           "prompt": "哪个韩语符号像一把弯折的手枪（Gun），发 g/k 音？",
           "audioId": "g",
           "audioText": "가",
-          "options": ["ㄱ", "ㄷ", "ㅂ"],
+          "options": [
+            "ㄱ",
+            "ㄷ",
+            "ㅂ"
+          ],
           "answer": "ㄱ",
           "feedback": "太棒了！记住 ㄱ 像手枪发 g，马上就能认出 입국（入国）、외국인（外国人）！"
         }
@@ -980,13 +1024,13 @@
           "bg_image": "/assets/bg/day1/gate_jetbridge.jpg",
           "speaker": "✈️",
           "speechText": "도착했다!",
-          "scene_note": "舱门打开，你走出廊桥踏入国际航站楼，窗外暮色深沉。",
+          "scene_note": "舱门打开，你走出廊桥踏入明亮的国际航站楼，窗外晴空万里。",
           "hotspots": [
             {
               "id": "spot_plane",
               "tokenId": "kr_bihaenggi",
-              "x": 26,
-              "y": 58,
+              "x": 20,
+              "y": 55,
               "icon": "✈️",
               "text": "비행기",
               "reading": "bi-haeng-gi",
@@ -997,8 +1041,8 @@
             {
               "id": "spot_transfer",
               "tokenId": "kr_hwanseung",
-              "x": 44,
-              "y": 27,
+              "x": 62,
+              "y": 26,
               "icon": "🪧",
               "text": "환승",
               "reading": "hwan-seung",
@@ -1038,7 +1082,9 @@
               "gloss": "去入境审查",
               "scene_note": "你避开转机通道，跟着到达指示牌迈入航站楼走廊。",
               "insight": "汉字词「入國（입국）+ 審査（심사）」+ 方向词尾「로（往……去）」。",
-              "unlockTokenIds": ["kr_dochak"],
+              "unlockTokenIds": [
+                "kr_dochak"
+              ],
               "nextNodeId": "hallway"
             }
           ]
@@ -1055,8 +1101,8 @@
             {
               "id": "spot_sign",
               "tokenId": "kr_ipguk",
-              "x": 37,
-              "y": 27,
+              "x": 35,
+              "y": 36,
               "icon": "🛂",
               "text": "입국 심사",
               "reading": "ip-guk sim-sa",
@@ -1067,8 +1113,8 @@
             {
               "id": "spot_toilet",
               "tokenId": "kr_hwajangsil",
-              "x": 58,
-              "y": 53,
+              "x": 56,
+              "y": 55,
               "icon": "🚻",
               "text": "화장실",
               "reading": "hwa-jang-sil",
@@ -1118,7 +1164,10 @@
               "gloss": "直走",
               "scene_note": "沿着自动人行道一路直走，前面就是入境大厅填表台。",
               "insight": "똑바로（笔直地）+ 가기（走），街头问路超常听到的方向短语。",
-              "unlockTokenIds": ["kr_ipguk", "kr_ijjok"],
+              "unlockTokenIds": [
+                "kr_ipguk",
+                "kr_ijjok"
+              ],
               "nextNodeId": "desk"
             }
           ]
@@ -1136,8 +1185,8 @@
             {
               "id": "passport",
               "tokenId": "kr_yeogwon",
-              "x": 18,
-              "y": 71,
+              "x": 23,
+              "y": 74,
               "icon": "📕",
               "text": "여권",
               "reading": "yeo-gwon",
@@ -1149,8 +1198,8 @@
             {
               "id": "card",
               "tokenId": "kr_card",
-              "x": 37,
-              "y": 62,
+              "x": 38,
+              "y": 66,
               "icon": "📄",
               "text": "입국 카드",
               "reading": "ip-guk ka-deu",
@@ -1162,8 +1211,8 @@
             {
               "id": "pen",
               "tokenId": "kr_pen",
-              "x": 43,
-              "y": 42,
+              "x": 44,
+              "y": 40,
               "icon": "🖊️",
               "text": "펜",
               "reading": "pen",
@@ -1174,7 +1223,7 @@
               "id": "qrcode",
               "tokenId": "kr_qr",
               "x": 55,
-              "y": 57,
+              "y": 59,
               "icon": "📱",
               "text": "QR 코드",
               "reading": "kyu-al ko-deu",
@@ -1226,7 +1275,10 @@
               "gloss": "请借我一支笔",
               "scene_note": "你向旁边的工作人员借了支笔，飞快填完入境卡。",
               "insight": "「좀（稍微/一下）」让请求更柔和，「빌려주세요（请借给我）」出门借东西万能句。",
-              "unlockTokenIds": ["kr_yeogwon", "kr_card"],
+              "unlockTokenIds": [
+                "kr_yeogwon",
+                "kr_card"
+              ],
               "nextNodeId": "queue_lane"
             },
             {
@@ -1238,7 +1290,10 @@
               "gloss": "准备好了",
               "scene_note": "手机里的二维码和护照都已就绪，你走向排队区。",
               "insight": "汉字词「準備（준비）」+「됐어요（完成了）」，读音 jun-bi 和中文“准备”几乎一致。",
-              "unlockTokenIds": ["kr_yeogwon", "kr_card"],
+              "unlockTokenIds": [
+                "kr_yeogwon",
+                "kr_card"
+              ],
               "nextNodeId": "queue_lane"
             }
           ]
@@ -1255,8 +1310,8 @@
             {
               "id": "spot_citizen_lane",
               "tokenId": "kr_naegukin",
-              "x": 17,
-              "y": 31,
+              "x": 24,
+              "y": 33,
               "icon": "🔵",
               "text": "내국인",
               "reading": "nae-guk-in",
@@ -1267,7 +1322,7 @@
             {
               "id": "spot_foreign_lane",
               "tokenId": "kr_oegukin",
-              "x": 35,
+              "x": 43,
               "y": 35,
               "icon": "🟠",
               "text": "외국인",
@@ -1318,7 +1373,10 @@
               "gloss": "在这里排队吗？",
               "scene_note": "你指了指橙红色通道的隔离带，礼貌地向引导员确认。",
               "insight": "여기（这里）+ 줄 서다（站成排=排队），机场或网红店排队确认都能用。",
-              "unlockTokenIds": ["kr_oegukin", "kr_ijul"],
+              "unlockTokenIds": [
+                "kr_oegukin",
+                "kr_ijul"
+              ],
               "nextNodeId": "queue_ready"
             }
           ]
@@ -1371,7 +1429,9 @@
               "gloss": "明白了，谢谢！",
               "scene_note": "你握紧护照排进队伍，准备迎接下一关的入境审查！",
               "insight": "「알겠습니다（明白了）」中 습(b) 遇 니 同化读 seum，和 감사합니다 一样的鼻音同化规律！",
-              "unlockTokenIds": ["kr_junbi"],
+              "unlockTokenIds": [
+                "kr_junbi"
+              ],
               "nextNodeId": "COMPLETED"
             }
           ]

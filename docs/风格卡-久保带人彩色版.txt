@@ -1,31 +1,28 @@
-【语言学习 App 背景图 · 固定画风卡】
-用法：固定画风块原样粘贴，只改 Scene / Time & light；Color palette 整套图共用。
+【语言学习 App 背景图 · 固定画风卡（多时段升级版）】
+用法：固定画风块原样粘贴，按剧情时段从下方 3 套标准色板中任选一套，只改 Scene / Time & light。
 
 ===== 固定画风块（彩色版，不要改字）=====
 in the color illustration style of Tite Kubo's Bleach color spreads: razor-thin sharp ink outlines, clean flat cel shading with crisp shadow edges, angular graphic shapes, bold saturated anime colors, glossy warm highlights, cool cinematic framing, clean modern urban Japanese atmosphere, polished anime background art, rich environmental detail, full color, no text, no watermark, no people, no characters, no silhouettes
 
+===== 3 套剧情时段标准色板（按剧情时间选用）=====
+1. ☀️ 清澈白天（适用：Day 1 落地机场、Day 2 入境海关、Day 3 机场交通）
+   - Color palette: crisp cobalt-blue daytime sky with bright white clouds, clean warm-white sunlight streaming through tall glass, cool slate-blue architectural shadows, vivid orange-red accent signs.
+   - Time & light: bright clear late morning / afternoon, crisp angular sunlight patches across polished floors, clean shadows on the right side.
+
+2. 🌇 傍晚夕阳（适用：Day 4 出站找酒店、Day 5 酒店大堂初夜）
+   - Color palette: golden-amber sunset sky fading into soft violet, warm glowing street/lobby lights, rich indigo shadow edges, orange-red signage accents.
+   - Time & light: golden hour / dusk, long warm sunbeams and crisp cel-shaded shadows.
+
+3. 🌙 深夜霓虹（适用：Day 6 深夜便利店）
+   - Color palette: deep indigo-violet night sky, warm yellow-white fluorescent light from the store, orange-red glow from the hot snack display as the accent color.
+   - Time & light: late night, warm light spilling onto the dark asphalt, long soft shadows.
+
 ===== 完整模板 =====
 (固定画风块)
 Scene: (场景，写空无一人的环境；禁止 person / customer / clerk / someone / silhouette)
-Color palette: (深靛蓝夜空 / 暖黄白店内灯 / 橙红点缀 —— 系列内保持同一组)
-Time & light: (时间与光线)
-Background layout: (主体偏左，右侧 40% 干净低对比留白给 UI 文字)
-
-===== 示例：深夜便利店外 =====
-in the color illustration style of Tite Kubo's Bleach color spreads: razor-thin sharp ink outlines, clean flat cel shading with crisp shadow edges, angular graphic shapes, bold saturated anime colors, glossy warm highlights, cool cinematic framing, clean modern urban Japanese atmosphere, polished anime background art, rich environmental detail, full color, no text, no watermark, no people, no characters, no silhouettes.
-Scene: an empty Japanese convenience store seen from across the street at night, glowing glass storefront, shelves and drink coolers visible through the windows, vending machines, utility poles and overhead wires, an abandoned bicycle, completely deserted street.
-Color palette: deep indigo-violet night sky, warm yellow-white fluorescent light from the store, orange-red glow from the hot snack display as the accent color.
-Time & light: late night, warm light spilling onto the dark asphalt, long soft shadows.
-Background layout: storefront on the left, 40% clean dark sky and wall area on the right kept low-contrast for UI text.
-
-===== 其他场景句（直接替换 Scene）=====
-- interior aisle: neat rows of bento boxes, onigiri and drink bottles, empty store, low angle
-- the magazine rack by the window, rain streaks on the glass, nobody inside
-- the cash register counter with hot snack case and oden pot, steam rising, empty
-- entrance with umbrella stand and wet floor mat, automatic doors open, dusk outside
-- coffee corner with self-serve machine, empty counter seats
-- quiet residential street outside a store at early morning, delivery truck parked, pale sky
-- parking lot behind the store, bicycles and a trash station, evening light
+Color palette: (从上方 3 套时段色板任选其一)
+Time & light: (对应时段的光线与阴影)
+Background layout: (主体偏左 60%，右侧 40% 干净低对比建筑/阴影留白给 UI 文字)
 
 ===== 反例 / 禁止词 =====
 monochrome, grayscale, black and white, sketch, lineart only, people, person, character, crowd
