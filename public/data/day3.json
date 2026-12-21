@@ -1,0 +1,1311 @@
+{
+  "day": 3,
+  "titleZh": "机场交通与购票",
+  "version": "1.0.0",
+  "collectLabel": "随身乘车物品",
+  "collectHint": "点击售票机场景中闪烁的物品图标，集齐乘车必备物品",
+  "languages": {
+    "jp": {
+      "code": "jp",
+      "label": "日本語",
+      "shortLabel": "日",
+      "speechLang": "ja-JP",
+      "title": "空港の電車ときっぷ",
+      "warmup": {
+        "title": "30 秒核心假名热身",
+        "subtitle": "先认识本关最高频的 3 个假名，进站买票不再一脸茫然",
+        "symbols": [
+          {
+            "char": "き",
+            "sound": "ki",
+            "audioId": "ki",
+            "ttsText": "き",
+            "mnemonic": "像一把带齿的老式钥匙（Key），发音正好就是 ki。",
+            "exampleWord": "きっぷ",
+            "exampleGloss": "车票"
+          },
+          {
+            "char": "え",
+            "sound": "e",
+            "audioId": "e",
+            "ttsText": "え",
+            "mnemonic": "来自汉字“衣”的草书，像穿衣抬手的人，读作 e。",
+            "exampleWord": "えき",
+            "exampleGloss": "车站"
+          },
+          {
+            "char": "と",
+            "sound": "to",
+            "audioId": "to",
+            "ttsText": "と",
+            "mnemonic": "像一根小树枝把左右两头连起来，常用来表示“和”，读作 to。",
+            "exampleWord": "とっきゅう",
+            "exampleGloss": "特快列车"
+          }
+        ],
+        "quiz": {
+          "prompt": "听一听这个声音，选出对应的假名：",
+          "audioId": "ki",
+          "audioText": "き",
+          "options": ["き", "え", "と"],
+          "answer": "き",
+          "feedback": "答对了！「き (ki)」像一把钥匙，也是「きっぷ（车票）」的第一个音。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "node_1",
+          "stage": 1,
+          "stageIcon": "🪧",
+          "bg_image": "/assets/bg/day3/stage1_concourse.jpg",
+          "speaker": "空港の案内",
+          "speechText": "電車ときっぷ売り場はどこですか？",
+          "scene_note": "走出抵达出口，抬头寻找通往市区电车站与售票处的指示牌。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s1_sign",
+              "tokenId": "train_sign",
+              "x": 28,
+              "y": 26,
+              "icon": "🚆",
+              "text": "電車の案内",
+              "reading": "densha no annai",
+              "reading_guide": "電[でん]車[しゃ]の案[あん]内[ない]",
+              "gloss": "电车指示牌",
+              "scene_note": "头顶蓝底白字的电车标志指向地下一层"
+            },
+            {
+              "id": "hs_s1_escalator",
+              "tokenId": "underground_platform",
+              "x": 74,
+              "y": 62,
+              "icon": "⬇️",
+              "text": "地下ホームへ",
+              "reading": "chika hōmu e",
+              "reading_guide": "地[ち]下[か]ホームへ",
+              "gloss": "前往地下站台",
+              "scene_note": "通往地下电车层的自动扶梯入口"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "train",
+              "text": "電車",
+              "reading": "densha",
+              "reading_guide": "電[でん]車[しゃ]",
+              "icon": "🚆",
+              "gloss": "电车",
+              "fog": true
+            },
+            {
+              "id": "and",
+              "text": "と",
+              "reading": "to",
+              "icon": "➕",
+              "gloss": "和",
+              "insight": "日语里用来连接两个名词的“和”，用法就像英语的 and，直接夹在中间即可。",
+              "fog": true
+            },
+            {
+              "id": "ticket_office",
+              "text": "きっぷ売り場",
+              "reading": "kippu uriba",
+              "reading_guide": "きっぷ売[う]り場[ば]",
+              "icon": "🎫",
+              "gloss": "售票处",
+              "insight": "「売り場」字面是“卖东西的场所”，前面加上「きっぷ（车票）」就是售票处。",
+              "fog": true
+            },
+            {
+              "id": "topic_wa",
+              "text": "は",
+              "reading": "wa",
+              "icon": "🏷️",
+              "gloss": "（主题助词）",
+              "insight": "做主题助词时不读 ha，而是读 wa，用来标出这句话正在询问的主角。",
+              "fog": false
+            },
+            {
+              "id": "where",
+              "text": "どこですか？",
+              "reading": "doko desu ka?",
+              "icon": "❓",
+              "gloss": "在哪里？",
+              "insight": "「どこ」是“哪里”，加上礼貌句尾「ですか」就是问路的万能句型。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c1_go_ticket",
+              "gesture": "🚶",
+              "text": "きっぷ売り場へ行く",
+              "reading": "kippu uriba e iku",
+              "reading_guide": "きっぷ売[う]り場[ば]へ行[い]く",
+              "gloss": "去售票处",
+              "scene_note": "顺着头顶的电车标志乘扶梯下到售票大厅",
+              "unlockTokenIds": ["train", "and", "ticket_office", "where"],
+              "nextNodeId": "node_2"
+            }
+          ]
+        },
+        {
+          "id": "node_2",
+          "stage": 2,
+          "stageIcon": "🏧",
+          "bg_image": "/assets/bg/day3/stage2_ticket_machine.jpg",
+          "speaker": "自動券売機",
+          "speechText": "ICカードと切符を買います。",
+          "scene_note": "站在自动售票机前，准备好交通卡、单程车票并确认线路图。",
+          "requiredHotspotCount": 3,
+          "hotspots": [
+            {
+              "id": "hs_s2_card",
+              "tokenId": "ic_card",
+              "x": 24,
+              "y": 58,
+              "icon": "💳",
+              "text": "ICカード",
+              "reading": "aishī kādo",
+              "gloss": "交通卡",
+              "scene_note": "把刚充好值的交通卡收入随身卡包",
+              "addToBasket": true
+            },
+            {
+              "id": "hs_s2_ticket",
+              "tokenId": "ticket",
+              "x": 52,
+              "y": 68,
+              "icon": "🎫",
+              "text": "切符",
+              "reading": "kippu",
+              "reading_guide": "切[きっ]符[ぷ]",
+              "gloss": "车票",
+              "scene_note": "从出票口取出刚打印好的纸质车票",
+              "addToBasket": true
+            },
+            {
+              "id": "hs_s2_map",
+              "tokenId": "route_map",
+              "x": 78,
+              "y": 28,
+              "icon": "🗺️",
+              "text": "路線図",
+              "reading": "rosenzu",
+              "reading_guide": "路[ろ]線[せん]図[ず]",
+              "gloss": "线路图",
+              "scene_note": "拍下售票机上方的市区电车线路图",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "ic_card",
+              "text": "ICカード",
+              "reading": "aishī kādo",
+              "icon": "💳",
+              "gloss": "交通卡",
+              "insight": "「カード」来自英语 card，拉长音符号「ー」把 ka 拉长，日本常称交通卡为 IC カード。",
+              "fog": true
+            },
+            {
+              "id": "and_2",
+              "text": "と",
+              "reading": "to",
+              "icon": "➕",
+              "gloss": "和",
+              "fog": false
+            },
+            {
+              "id": "ticket",
+              "text": "切符",
+              "reading": "kippu",
+              "reading_guide": "切[きっ]符[ぷ]",
+              "icon": "🎫",
+              "gloss": "车票",
+              "insight": "中间的小「っ」叫促音，读的时候停顿半拍再发 pu，听起来干脆利落。",
+              "fog": true
+            },
+            {
+              "id": "obj_o",
+              "text": "を",
+              "reading": "o",
+              "icon": "🎯",
+              "gloss": "（宾语助词）",
+              "fog": false
+            },
+            {
+              "id": "buy",
+              "text": "買います。",
+              "reading": "kaimasu.",
+              "reading_guide": "買[か]います。",
+              "icon": "🛒",
+              "gloss": "买。",
+              "insight": "词干「買(か)」对应“买”，接上礼貌结尾「います」构成日常最常用的肯定句。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c2_to_gate",
+              "gesture": "🎫",
+              "text": "改札へ行く",
+              "reading": "kaisatsu e iku",
+              "reading_guide": "改[かい]札[さつ]へ行[い]く",
+              "gloss": "去检票口",
+              "scene_note": "拿齐卡片和车票，走向前方的自动检票闸机",
+              "unlockTokenIds": ["ic_card", "ticket", "buy"],
+              "nextNodeId": "node_3"
+            }
+          ]
+        },
+        {
+          "id": "node_3",
+          "stage": 3,
+          "stageIcon": "👮",
+          "bg_image": "/assets/bg/day3/stage3_gate_staff.jpg",
+          "speaker": "駅員",
+          "speechText": "特急は三番ホームですよ。",
+          "scene_note": "检票口旁的站务员微笑着指向电子屏，告诉你开往市区的特快列车站台。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s3_gate",
+              "tokenId": "auto_gate",
+              "x": 32,
+              "y": 66,
+              "icon": "🚧",
+              "text": "自動改札",
+              "reading": "jidō kaisatsu",
+              "reading_guide": "自[じ]動[どう]改[かい]札[さつ]",
+              "gloss": "自动检票机",
+              "scene_note": "带有蓝色感应区的自动检票闸机"
+            },
+            {
+              "id": "hs_s3_board",
+              "tokenId": "timetable",
+              "x": 70,
+              "y": 24,
+              "icon": "📺",
+              "text": "時刻表",
+              "reading": "jikokuhyō",
+              "reading_guide": "時[じ]刻[こく]表[ひょう]",
+              "gloss": "时刻表",
+              "scene_note": "滚动显示发车时间与车次种类的电子屏"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "express",
+              "text": "特急",
+              "reading": "tokkyū",
+              "reading_guide": "特[とっ]急[きゅう]",
+              "icon": "⚡",
+              "gloss": "特快列车",
+              "insight": "「特別急行」的缩写，停站最少、进城最快，乘车前记得看清是否需要特急券。",
+              "fog": true
+            },
+            {
+              "id": "topic_wa_3",
+              "text": "は",
+              "reading": "wa",
+              "icon": "🏷️",
+              "gloss": "（主题助词）",
+              "fog": false
+            },
+            {
+              "id": "platform_3",
+              "text": "三番ホーム",
+              "reading": "sanban hōmu",
+              "reading_guide": "三[さん]番[ばん]ホーム",
+              "icon": "3️⃣",
+              "gloss": "3号站台",
+              "insight": "「番」表示编号，「ホーム」取自英语 platform 后半段，日本车站的站台都叫ホーム。",
+              "fog": true
+            },
+            {
+              "id": "desu_yo",
+              "text": "ですよ。",
+              "reading": "desu yo.",
+              "icon": "💬",
+              "gloss": "哦。",
+              "insight": "句尾加「よ」带有“热心提醒你一个新信息”的亲切语气。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c3_local",
+              "gesture": "🚆",
+              "text": "普通電車ですか？",
+              "reading": "futsū densha desu ka?",
+              "reading_guide": "普[ふ]通[つう]電[でん]車[しゃ]ですか？",
+              "gloss": "是普通慢车吗？",
+              "scene_note": "指着电子屏再次确认是不是每站都停的慢车",
+              "insight": "「普通」在铁路里指每站都停的普通列车，和「特急（特快）」正好是一组反义词。",
+              "unlockTokenIds": ["express", "platform_3", "desu_yo"],
+              "nextNodeId": "node_4"
+            },
+            {
+              "id": "c3_thanks",
+              "gesture": "🙏",
+              "text": "ありがとうございます！",
+              "reading": "arigatō gozaimasu!",
+              "gloss": "非常感谢！",
+              "scene_note": "微笑致谢，刷卡通过检票闸机前往 3 号站台",
+              "unlockTokenIds": ["express", "platform_3", "desu_yo"],
+              "nextNodeId": "node_4"
+            }
+          ]
+        },
+        {
+          "id": "node_4",
+          "stage": 4,
+          "stageIcon": "🚄",
+          "bg_image": "/assets/bg/day3/stage4_platform.jpg",
+          "speaker": "ホームのアナウンス",
+          "speechText": "まもなく電車が来ます。ドアにご注意ください。",
+          "scene_note": "站台响起轻快的提示音，开往市区的特快电车平稳停靠在 3 号站台。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s4_door",
+              "tokenId": "boarding_door",
+              "x": 54,
+              "y": 56,
+              "icon": "🚪",
+              "text": "乗車口",
+              "reading": "jōshaguchi",
+              "reading_guide": "乗[じょう]車[しゃ]口[ぐち]",
+              "gloss": "上车口",
+              "scene_note": "列车车门缓缓打开，准备提行李登车"
+            },
+            {
+              "id": "hs_s4_line",
+              "tokenId": "yellow_line",
+              "x": 26,
+              "y": 78,
+              "icon": "⚠️",
+              "text": "黄色い線",
+              "reading": "kiiroi sen",
+              "reading_guide": "黄[き]色[いろ]い線[せん]",
+              "gloss": "黄色安全线",
+              "scene_note": "地面上的黄色盲道与候车安全线"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "soon",
+              "text": "まもなく",
+              "reading": "mamonaku",
+              "icon": "⏱️",
+              "gloss": "马上",
+              "insight": "字面是“没有间隔”，日本车站广播最常听到的开场词，表示列车马上进站。",
+              "fog": true
+            },
+            {
+              "id": "train_ga",
+              "text": "電車が",
+              "reading": "densha ga",
+              "reading_guide": "電[でん]車[しゃ]が",
+              "icon": "🚆",
+              "gloss": "电车（主语）",
+              "fog": false
+            },
+            {
+              "id": "arrives",
+              "text": "来ます。",
+              "reading": "kimasu.",
+              "reading_guide": "来[き]ます。",
+              "icon": "➡️",
+              "gloss": "要来了。",
+              "insight": "汉字「来」在「来ます」里读 ki，表示列车正朝你所在的方向驶来。",
+              "fog": true
+            },
+            {
+              "id": "door_ni",
+              "text": "ドアに",
+              "reading": "doa ni",
+              "icon": "🚪",
+              "gloss": "对车门",
+              "fog": true
+            },
+            {
+              "id": "careful",
+              "text": "ご注意ください。",
+              "reading": "go-chūi kudasai.",
+              "reading_guide": "ご注[ちゅう]意[い]ください。",
+              "icon": "⚠️",
+              "gloss": "请注意。",
+              "insight": "「注意」前加敬语「ご」、后接「ください（请）」，是车站广播最高频的礼貌提醒。",
+              "fog": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    "en": {
+      "code": "en",
+      "label": "English",
+      "shortLabel": "英",
+      "speechLang": "en-US",
+      "title": "Airport Train & Tickets",
+      "warmup": {
+        "title": "30 秒核心音素热身",
+        "subtitle": "先熟悉本关最高频的 3 个发音，看懂机场车票与站台指示",
+        "symbols": [
+          {
+            "char": "t",
+            "sound": "/t/",
+            "audioId": "t",
+            "ttsText": "t",
+            "mnemonic": "舌尖轻弹上齿龈送出一口气，像火车轮子清脆的滴答声。",
+            "exampleWord": "ticket",
+            "exampleGloss": "车票"
+          },
+          {
+            "char": "p",
+            "sound": "/p/",
+            "audioId": "p",
+            "ttsText": "p",
+            "mnemonic": "双唇紧闭后轻轻爆破送气，不振动声带，站台 platform 就以它开头。",
+            "exampleWord": "platform",
+            "exampleGloss": "站台"
+          },
+          {
+            "char": "s",
+            "sound": "/s/",
+            "audioId": "s",
+            "ttsText": "s",
+            "mnemonic": "上下齿微合轻轻吹气，像列车气闸的嘶嘶声。",
+            "exampleWord": "station",
+            "exampleGloss": "车站"
+          }
+        ],
+        "quiz": {
+          "prompt": "听一听这个声音，选出对应的字母：",
+          "audioId": "t",
+          "audioText": "t",
+          "options": ["t", "p", "s"],
+          "answer": "t",
+          "feedback": "答对了！「t (/t/)」清脆干脆，正是 ticket（车票）和 train（列车）的开头音。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "node_1",
+          "stage": 1,
+          "stageIcon": "🪧",
+          "bg_image": "/assets/bg/day3/stage1_concourse.jpg",
+          "speaker": "Airport Concourse",
+          "speechText": "Where are the train and ticket office?",
+          "scene_note": "走出抵达出口，抬头寻找通往市区电车站与售票处的指示牌。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s1_sign",
+              "tokenId": "train_sign",
+              "x": 28,
+              "y": 26,
+              "icon": "🚆",
+              "text": "Train sign",
+              "reading": "treɪn saɪn",
+              "reading_guide": "TRAIN SIGN",
+              "gloss": "电车指示牌",
+              "scene_note": "头顶蓝底白字的电车标志指向地下一层"
+            },
+            {
+              "id": "hs_s1_escalator",
+              "tokenId": "underground_platform",
+              "x": 74,
+              "y": 62,
+              "icon": "⬇️",
+              "text": "To the trains",
+              "reading": "tuː ðə treɪnz",
+              "reading_guide": "to the TRAINS",
+              "gloss": "前往列车区",
+              "scene_note": "通往地下电车层的自动扶梯入口"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "where",
+              "text": "Where are",
+              "reading": "wer ɑːr",
+              "reading_guide": "WHERE are",
+              "icon": "❓",
+              "gloss": "在哪里",
+              "fog": true
+            },
+            {
+              "id": "train",
+              "text": "the train",
+              "reading": "ðə treɪn",
+              "reading_guide": "the TRAIN",
+              "icon": "🚆",
+              "gloss": "电车",
+              "insight": "在机场场景下，train 泛指机场快线或通往市区的轨道列车。",
+              "fog": true
+            },
+            {
+              "id": "and",
+              "text": "and",
+              "reading": "ænd",
+              "icon": "➕",
+              "gloss": "和",
+              "insight": "最常用的并列连词，在快速口语里常轻读成 /ən/，把前后两个名词自然连起来。",
+              "fog": true
+            },
+            {
+              "id": "ticket_office",
+              "text": "ticket office?",
+              "reading": "ˈtɪkɪt ˈɔːfɪs",
+              "reading_guide": "TICK·et OF·fice",
+              "icon": "🎫",
+              "gloss": "售票处",
+              "insight": "ticket 里 ck 合并只发一个 /k/ 音；office 搭配 ticket 就是“售票处”。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c1_go_ticket",
+              "gesture": "🚶",
+              "text": "Go to the ticket office",
+              "reading": "ɡoʊ tuː ðə ˈtɪkɪt ˈɔːfɪs",
+              "reading_guide": "go to the TICK·et OF·fice",
+              "gloss": "去售票处",
+              "scene_note": "顺着头顶的电车标志乘扶梯下到售票大厅",
+              "unlockTokenIds": ["where", "train", "and", "ticket_office"],
+              "nextNodeId": "node_2"
+            }
+          ]
+        },
+        {
+          "id": "node_2",
+          "stage": 2,
+          "stageIcon": "🏧",
+          "bg_image": "/assets/bg/day3/stage2_ticket_machine.jpg",
+          "speaker": "Ticket Machine",
+          "speechText": "I will buy an IC card and a ticket.",
+          "scene_note": "站在自动售票机前，准备好交通卡、单程车票并确认线路图。",
+          "requiredHotspotCount": 3,
+          "hotspots": [
+            {
+              "id": "hs_s2_card",
+              "tokenId": "ic_card",
+              "x": 24,
+              "y": 58,
+              "icon": "💳",
+              "text": "IC card",
+              "reading": "aɪ siː kɑːrd",
+              "reading_guide": "IC CARD",
+              "gloss": "交通卡",
+              "scene_note": "把刚充好值的交通卡收入随身卡包",
+              "addToBasket": true
+            },
+            {
+              "id": "hs_s2_ticket",
+              "tokenId": "ticket",
+              "x": 52,
+              "y": 68,
+              "icon": "🎫",
+              "text": "ticket",
+              "reading": "ˈtɪkɪt",
+              "reading_guide": "TICK·et",
+              "gloss": "车票",
+              "scene_note": "从出票口取出刚打印好的纸质车票",
+              "addToBasket": true
+            },
+            {
+              "id": "hs_s2_map",
+              "tokenId": "route_map",
+              "x": 78,
+              "y": 28,
+              "icon": "🗺️",
+              "text": "route map",
+              "reading": "ruːt mæp",
+              "reading_guide": "ROUTE MAP",
+              "gloss": "线路图",
+              "scene_note": "拍下售票机上方的市区电车线路图",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "i_will",
+              "text": "I will",
+              "reading": "aɪ wɪl",
+              "icon": "🙋",
+              "gloss": "我将要",
+              "fog": false
+            },
+            {
+              "id": "buy",
+              "text": "buy",
+              "reading": "baɪ",
+              "icon": "🛒",
+              "gloss": "买",
+              "insight": "和再见 bye 同音，单音节干脆好记，是旅行买票和购物最高频的动词。",
+              "fog": true
+            },
+            {
+              "id": "ic_card",
+              "text": "an IC card",
+              "reading": "æn aɪ siː kɑːrd",
+              "reading_guide": "an IC CARD",
+              "icon": "💳",
+              "gloss": "一张交通卡",
+              "insight": "IC 开头是元音 /aɪ/，所以前面用 an 而不是 a，连读起来更顺口。",
+              "fog": true
+            },
+            {
+              "id": "and_2",
+              "text": "and",
+              "reading": "ænd",
+              "icon": "➕",
+              "gloss": "和",
+              "fog": false
+            },
+            {
+              "id": "ticket",
+              "text": "a ticket.",
+              "reading": "ə ˈtɪkɪt",
+              "reading_guide": "a TICK·et",
+              "icon": "🎫",
+              "gloss": "一张车票。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c2_to_gate",
+              "gesture": "🎫",
+              "text": "Go to the ticket gate",
+              "reading": "ɡoʊ tuː ðə ˈtɪkɪt ɡeɪt",
+              "reading_guide": "go to the TICK·et GATE",
+              "gloss": "去检票口",
+              "scene_note": "拿齐卡片和车票，走向前方的自动检票闸机",
+              "unlockTokenIds": ["buy", "ic_card", "ticket"],
+              "nextNodeId": "node_3"
+            }
+          ]
+        },
+        {
+          "id": "node_3",
+          "stage": 3,
+          "stageIcon": "👮",
+          "bg_image": "/assets/bg/day3/stage3_gate_staff.jpg",
+          "speaker": "Station Staff",
+          "speechText": "The express train is on platform three.",
+          "scene_note": "检票口旁的站务员微笑着指向电子屏，告诉你开往市区的特快列车站台。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s3_gate",
+              "tokenId": "auto_gate",
+              "x": 32,
+              "y": 66,
+              "icon": "🚧",
+              "text": "ticket gate",
+              "reading": "ˈtɪkɪt ɡeɪt",
+              "reading_guide": "TICK·et GATE",
+              "gloss": "检票闸机",
+              "scene_note": "带有蓝色感应区的自动检票闸机"
+            },
+            {
+              "id": "hs_s3_board",
+              "tokenId": "timetable",
+              "x": 70,
+              "y": 24,
+              "icon": "📺",
+              "text": "departure board",
+              "reading": "dɪˈpɑːrtʃər bɔːrd",
+              "reading_guide": "de·PAR·ture BOARD",
+              "gloss": "发车时刻屏",
+              "scene_note": "滚动显示发车时间与车次种类的电子屏"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "express",
+              "text": "The express train",
+              "reading": "ði ɪkˈspres treɪn",
+              "reading_guide": "the ex·PRESS TRAIN",
+              "icon": "⚡",
+              "gloss": "特快列车",
+              "insight": "ex-（向外）+ press（推进）引申为“直达、特快”，机场快线指示牌上随处可见。",
+              "fog": true
+            },
+            {
+              "id": "is_on",
+              "text": "is on",
+              "reading": "ɪz ɒn",
+              "icon": "📍",
+              "gloss": "在……上",
+              "fog": false
+            },
+            {
+              "id": "platform_3",
+              "text": "platform three.",
+              "reading": "ˈplætfɔːrm θriː",
+              "reading_guide": "PLAT·form THREE",
+              "icon": "3️⃣",
+              "gloss": "3号站台。",
+              "insight": "plat（平坦的）+ form（形态）合起来就是“站台”，说站台号时数字放在后面。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c3_local",
+              "gesture": "🚆",
+              "text": "Is it a local train?",
+              "reading": "ɪz ɪt ə ˈloʊkəl treɪn",
+              "reading_guide": "is it a LO·cal TRAIN?",
+              "gloss": "是普通慢车吗？",
+              "scene_note": "指着电子屏再次确认是不是每站都停的慢车",
+              "insight": "local 本意是“当地的”，在轨道交通里专门指每站都停的“普通慢车”。",
+              "unlockTokenIds": ["express", "platform_3"],
+              "nextNodeId": "node_4"
+            },
+            {
+              "id": "c3_thanks",
+              "gesture": "🙏",
+              "text": "Thank you very much!",
+              "reading": "θæŋk juː ˈveri mʌtʃ",
+              "reading_guide": "THANK you VER·y MUCH!",
+              "gloss": "非常感谢！",
+              "scene_note": "微笑致谢，刷卡通过检票闸机前往 3 号站台",
+              "unlockTokenIds": ["express", "platform_3"],
+              "nextNodeId": "node_4"
+            }
+          ]
+        },
+        {
+          "id": "node_4",
+          "stage": 4,
+          "stageIcon": "🚄",
+          "bg_image": "/assets/bg/day3/stage4_platform.jpg",
+          "speaker": "Platform Announcement",
+          "speechText": "The train is arriving. Please mind the gap.",
+          "scene_note": "站台响起轻快的提示音，开往市区的特快列车平稳停靠在 3 号站台。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s4_door",
+              "tokenId": "boarding_door",
+              "x": 54,
+              "y": 56,
+              "icon": "🚪",
+              "text": "train door",
+              "reading": "treɪn dɔːr",
+              "reading_guide": "TRAIN DOOR",
+              "gloss": "列车车门",
+              "scene_note": "列车车门缓缓打开，准备提行李登车"
+            },
+            {
+              "id": "hs_s4_line",
+              "tokenId": "yellow_line",
+              "x": 26,
+              "y": 78,
+              "icon": "⚠️",
+              "text": "yellow line",
+              "reading": "ˈjeloʊ laɪn",
+              "reading_guide": "YEL·low LINE",
+              "gloss": "黄色安全线",
+              "scene_note": "地面上的黄色盲道与候车安全线"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "train_4",
+              "text": "The train",
+              "reading": "ðə treɪn",
+              "reading_guide": "the TRAIN",
+              "icon": "🚆",
+              "gloss": "列车",
+              "fog": false
+            },
+            {
+              "id": "arrives",
+              "text": "is arriving.",
+              "reading": "ɪz əˈraɪvɪŋ",
+              "reading_guide": "is ar·RI·ving",
+              "icon": "➡️",
+              "gloss": "正在进站。",
+              "insight": "be + 动词 -ing 表示正在发生，广播里用 is arriving 提醒你列车正缓缓驶入。",
+              "fog": true
+            },
+            {
+              "id": "please",
+              "text": "Please",
+              "reading": "pliːz",
+              "icon": "🙏",
+              "gloss": "请",
+              "fog": false
+            },
+            {
+              "id": "mind_gap",
+              "text": "mind the gap.",
+              "reading": "maɪnd ðə ɡæp",
+              "reading_guide": "MIND the GAP",
+              "icon": "⚠️",
+              "gloss": "小心空隙。",
+              "insight": "mind 作动词表示“留神、注意”，mind the gap 是全球英语地铁站最经典的提示语。",
+              "fog": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    "kr": {
+      "code": "kr",
+      "label": "한국어",
+      "shortLabel": "韩",
+      "speechLang": "ko-KR",
+      "title": "공항 철도와 승차권",
+      "warmup": {
+        "title": "30 秒核心辅音热身",
+        "subtitle": "先记住本关最高频的 3 个韩文辅音，看懂机场铁路与站台牌",
+        "symbols": [
+          {
+            "char": "ㄱ",
+            "sound": "g / k",
+            "audioId": "g",
+            "ttsText": "가",
+            "mnemonic": "形状像一把折角的手枪（Gun），发轻柔的 g/k 音。",
+            "exampleWord": "기차",
+            "exampleGloss": "火车"
+          },
+          {
+            "char": "ㅍ",
+            "sound": "p",
+            "audioId": "p",
+            "ttsText": "파",
+            "mnemonic": "像站台上的支柱和栏杆（Part），送气读作 p。",
+            "exampleWord": "표",
+            "exampleGloss": "车票"
+          },
+          {
+            "char": "ㅂ",
+            "sound": "b / p",
+            "audioId": "b",
+            "ttsText": "바",
+            "mnemonic": "像一个装满水的木桶（Bucket），发轻柔的 b 音。",
+            "exampleWord": "번",
+            "exampleGloss": "号（站台号）"
+          }
+        ],
+        "quiz": {
+          "prompt": "听一听这个声音，选出对应的韩文辅音：",
+          "audioId": "p",
+          "audioText": "파",
+          "options": ["ㄱ", "ㅍ", "ㅂ"],
+          "answer": "ㅍ",
+          "feedback": "答对了！「ㅍ (p)」送气清晰，正是「표（车票）」开头的辅音。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "node_1",
+          "stage": 1,
+          "stageIcon": "🪧",
+          "bg_image": "/assets/bg/day3/stage1_concourse.jpg",
+          "speaker": "공항 도착 로비",
+          "speechText": "공항철도하고 매표소는 어디예요?",
+          "scene_note": "走出抵达出口，抬头寻找通往市区机场铁路与售票处的指示牌。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s1_sign",
+              "tokenId": "train_sign",
+              "x": 28,
+              "y": 26,
+              "icon": "🚆",
+              "text": "철도 안내판",
+              "reading": "cheoldo annaepan",
+              "reading_guide": "철[cheol]도[do] 안[an]내[nae]판[pan]",
+              "gloss": "铁路指示牌",
+              "scene_note": "头顶蓝底白字的铁路标志指向地下一层"
+            },
+            {
+              "id": "hs_s1_escalator",
+              "tokenId": "underground_platform",
+              "x": 74,
+              "y": 62,
+              "icon": "⬇️",
+              "text": "지하 승강장",
+              "reading": "jiha seunggangjang",
+              "reading_guide": "지[ji]하[ha] 승[seung]강[gang]장[jang]",
+              "gloss": "地下站台",
+              "scene_note": "通往地下铁路层的自动扶梯入口"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "train",
+              "text": "공항철도",
+              "reading": "gonghang cheoldo",
+              "reading_guide": "공[gong]항[hang]철[cheol]도[do]",
+              "icon": "🚆",
+              "gloss": "机场铁路",
+              "insight": "汉字词“空港铁道”，四个字的读音和中文高度相似，拆开看一眼就能认出。",
+              "fog": true
+            },
+            {
+              "id": "and",
+              "text": "하고",
+              "reading": "hago",
+              "reading_guide": "하[ha]고[go]",
+              "icon": "➕",
+              "gloss": "和",
+              "insight": "口语里最好用的“和”，不管前面有没有收音都能直接接，不用记变形规则。",
+              "fog": true
+            },
+            {
+              "id": "ticket_office",
+              "text": "매표소",
+              "reading": "maepyoso",
+              "reading_guide": "매[mae]표[pyo]소[so]",
+              "icon": "🎫",
+              "gloss": "售票处",
+              "insight": "汉字词“卖票所”，其中「표」就是“票”，在车站牌子上随处可见。",
+              "fog": true
+            },
+            {
+              "id": "topic_neun",
+              "text": "는",
+              "reading": "neun",
+              "reading_guide": "는[neun]",
+              "icon": "🏷️",
+              "gloss": "（主题助词）",
+              "fog": false
+            },
+            {
+              "id": "where",
+              "text": "어디예요?",
+              "reading": "eodiyeyo?",
+              "reading_guide": "어[eo]디[di]예[ye]요[yo]?",
+              "icon": "❓",
+              "gloss": "在哪里？",
+              "insight": "「어디」是“哪里”，加上礼貌结尾「예요」就能自然礼貌地向路人问路。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c1_go_ticket",
+              "gesture": "🚶",
+              "text": "매표소로 가요",
+              "reading": "maepyosoro gayo",
+              "reading_guide": "매[mae]표[pyo]소[so]로[ro] 가[ga]요[yo]",
+              "gloss": "去售票处",
+              "scene_note": "顺着头顶的铁路标志乘扶梯下到售票大厅",
+              "unlockTokenIds": ["train", "and", "ticket_office", "where"],
+              "nextNodeId": "node_2"
+            }
+          ]
+        },
+        {
+          "id": "node_2",
+          "stage": 2,
+          "stageIcon": "🏧",
+          "bg_image": "/assets/bg/day3/stage2_ticket_machine.jpg",
+          "speaker": "자동 발매기",
+          "speechText": "교통카드하고 표를 사요.",
+          "scene_note": "站在自动售票机前，准备好交通卡、单程车票并确认线路图。",
+          "requiredHotspotCount": 3,
+          "hotspots": [
+            {
+              "id": "hs_s2_card",
+              "tokenId": "ic_card",
+              "x": 24,
+              "y": 58,
+              "icon": "💳",
+              "text": "교통카드",
+              "reading": "gyotong kadeu",
+              "reading_guide": "교[gyo]통[tong]카[ka]드[deu]",
+              "gloss": "交通卡",
+              "scene_note": "把刚充好值的交通卡收入随身卡包",
+              "addToBasket": true
+            },
+            {
+              "id": "hs_s2_ticket",
+              "tokenId": "ticket",
+              "x": 52,
+              "y": 68,
+              "icon": "🎫",
+              "text": "표",
+              "reading": "pyo",
+              "reading_guide": "표[pyo]",
+              "gloss": "车票",
+              "scene_note": "从出票口取出刚打印好的纸质车票",
+              "addToBasket": true
+            },
+            {
+              "id": "hs_s2_map",
+              "tokenId": "route_map",
+              "x": 78,
+              "y": 28,
+              "icon": "🗺️",
+              "text": "노선도",
+              "reading": "noseondo",
+              "reading_guide": "노[no]선[seon]도[do]",
+              "gloss": "线路图",
+              "scene_note": "拍下售票机上方的市区铁路线路图",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "ic_card",
+              "text": "교통카드",
+              "reading": "gyotong kadeu",
+              "reading_guide": "교[gyo]통[tong]카[ka]드[deu]",
+              "icon": "💳",
+              "gloss": "交通卡",
+              "insight": "前半段「교통」是汉字词“交通”，后半段「카드」是英语 card 的音译，一听就懂。",
+              "fog": true
+            },
+            {
+              "id": "and_2",
+              "text": "하고",
+              "reading": "hago",
+              "reading_guide": "하[ha]고[go]",
+              "icon": "➕",
+              "gloss": "和",
+              "fog": false
+            },
+            {
+              "id": "ticket",
+              "text": "표",
+              "reading": "pyo",
+              "reading_guide": "표[pyo]",
+              "icon": "🎫",
+              "gloss": "车票",
+              "insight": "对应汉字“票”，单字就能表达车票或门票，买票时非常好记。",
+              "fog": true
+            },
+            {
+              "id": "obj_reul",
+              "text": "를",
+              "reading": "reul",
+              "reading_guide": "를[reul]",
+              "icon": "🎯",
+              "gloss": "（宾语助词）",
+              "fog": false
+            },
+            {
+              "id": "buy",
+              "text": "사요.",
+              "reading": "sayo.",
+              "reading_guide": "사[sa]요[yo].",
+              "icon": "🛒",
+              "gloss": "买。",
+              "insight": "动词词干「사」意思是“买”，加上礼貌词尾「요」就能表达“我买……”。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c2_to_gate",
+              "gesture": "🎫",
+              "text": "개찰구로 가요",
+              "reading": "gaechalguro gayo",
+              "reading_guide": "개[gae]찰[chal]구[gu]로[ro] 가[ga]요[yo]",
+              "gloss": "去检票口",
+              "scene_note": "拿齐卡片和车票，走向前方的自动检票闸机",
+              "unlockTokenIds": ["ic_card", "ticket", "buy"],
+              "nextNodeId": "node_3"
+            }
+          ]
+        },
+        {
+          "id": "node_3",
+          "stage": 3,
+          "stageIcon": "👮",
+          "bg_image": "/assets/bg/day3/stage3_gate_staff.jpg",
+          "speaker": "역무원",
+          "speechText": "직통 열차는 삼 번 승강장이에요.",
+          "scene_note": "检票口旁的站务员微笑着指向电子屏，告诉你开往市区的直达列车站台。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s3_gate",
+              "tokenId": "auto_gate",
+              "x": 32,
+              "y": 66,
+              "icon": "🚧",
+              "text": "개찰구",
+              "reading": "gaechalgu",
+              "reading_guide": "개[gae]찰[chal]구[gu]",
+              "gloss": "检票口",
+              "scene_note": "带有蓝色感应区的自动检票闸机"
+            },
+            {
+              "id": "hs_s3_board",
+              "tokenId": "timetable",
+              "x": 70,
+              "y": 24,
+              "icon": "📺",
+              "text": "열차 시간표",
+              "reading": "yeolcha siganpyo",
+              "reading_guide": "열[yeol]차[cha] 시[si]간[gan]표[pyo]",
+              "gloss": "列车时刻表",
+              "scene_note": "滚动显示发车时间与车次种类的电子屏"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "express",
+              "text": "직통 열차",
+              "reading": "jiktong yeolcha",
+              "reading_guide": "직[jik]통[tong] 열[yeol]차[cha]",
+              "icon": "⚡",
+              "gloss": "直达列车",
+              "insight": "汉字词“直通列车”，仁川机场开往首尔站的机场快线就叫 직통 열차。",
+              "fog": true
+            },
+            {
+              "id": "topic_neun_3",
+              "text": "는",
+              "reading": "neun",
+              "reading_guide": "는[neun]",
+              "icon": "🏷️",
+              "gloss": "（主题助词）",
+              "fog": false
+            },
+            {
+              "id": "num_three",
+              "text": "삼 번",
+              "reading": "sam beon",
+              "reading_guide": "삼[sam] 번[beon]",
+              "icon": "3️⃣",
+              "gloss": "3号",
+              "insight": "「삼」是汉字数字“三”，「번」对应“番/号”，报站台号和公交路线都用这套数字。",
+              "fog": true
+            },
+            {
+              "id": "platform_3",
+              "text": "승강장이에요.",
+              "reading": "seunggangjang-ieyo.",
+              "reading_guide": "승[seung]강[gang]장[jang]이[i]에[e]요[yo].",
+              "icon": "🚉",
+              "gloss": "是站台。",
+              "insight": "汉字词“升降场”，指乘客上下车的地方，也就是“站台”。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "c3_local",
+              "gesture": "🚆",
+              "text": "일반 열차예요?",
+              "reading": "ilban yeolchayeyo?",
+              "reading_guide": "일[il]반[ban] 열[yeol]차[cha]예[ye]요[yo]?",
+              "gloss": "是普通慢车吗？",
+              "scene_note": "指着电子屏再次确认是不是每站都停的慢车",
+              "insight": "「일반」是汉字词“一般”，指每站都停的普通列车，和「직통（直达）」相对。",
+              "unlockTokenIds": ["express", "num_three", "platform_3"],
+              "nextNodeId": "node_4"
+            },
+            {
+              "id": "c3_thanks",
+              "gesture": "🙏",
+              "text": "감사합니다!",
+              "reading": "gamsahamnida!",
+              "reading_guide": "감[gam]사[sa]합[ham]니[ni]다[da]!",
+              "gloss": "谢谢！",
+              "scene_note": "微笑致谢，刷卡通过检票闸机前往 3 号站台",
+              "insight": "「합」的收音 ㅂ 遇到后面的 ㄴ 会变音读作 m，所以读起来是 ham-ni-da。",
+              "unlockTokenIds": ["express", "num_three", "platform_3"],
+              "nextNodeId": "node_4"
+            }
+          ]
+        },
+        {
+          "id": "node_4",
+          "stage": 4,
+          "stageIcon": "🚄",
+          "bg_image": "/assets/bg/day3/stage4_platform.jpg",
+          "speaker": "승강장 안내 방송",
+          "speechText": "곧 열차가 들어옵니다. 조심하세요.",
+          "scene_note": "站台响起轻快的提示音，开往市区的直达列车平稳停靠在 3 号站台。",
+          "requiredHotspotCount": 0,
+          "hotspots": [
+            {
+              "id": "hs_s4_door",
+              "tokenId": "boarding_door",
+              "x": 54,
+              "y": 56,
+              "icon": "🚪",
+              "text": "출입문",
+              "reading": "churimmun",
+              "reading_guide": "출[chu]입[rim]문[mun]",
+              "gloss": "出入门",
+              "scene_note": "列车车门缓缓打开，准备提行李登车"
+            },
+            {
+              "id": "hs_s4_line",
+              "tokenId": "yellow_line",
+              "x": 26,
+              "y": 78,
+              "icon": "⚠️",
+              "text": "안전선",
+              "reading": "anjeonseon",
+              "reading_guide": "안[an]전[jeon]선[seon]",
+              "gloss": "安全线",
+              "scene_note": "地面上的黄色盲道与候车安全线"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "soon",
+              "text": "곧",
+              "reading": "got",
+              "reading_guide": "곧[got]",
+              "icon": "⏱️",
+              "gloss": "马上",
+              "insight": "只有一个音节，在韩国地铁广播里一听到「곧」，就知道车马上要进站了。",
+              "fog": true
+            },
+            {
+              "id": "train_4",
+              "text": "열차가",
+              "reading": "yeolchaga",
+              "reading_guide": "열[yeol]차[cha]가[ga]",
+              "icon": "🚆",
+              "gloss": "列车（主语）",
+              "fog": false
+            },
+            {
+              "id": "arrives",
+              "text": "들어옵니다.",
+              "reading": "deureoomnida.",
+              "reading_guide": "들[deu]어[reo]옵[om]니[ni]다[da].",
+              "icon": "➡️",
+              "gloss": "进站了。",
+              "insight": "由「들다（进入）」和「오다（来）」组合而成，表示列车开进站台；옵 遇 니 变音读 om。",
+              "fog": true
+            },
+            {
+              "id": "careful",
+              "text": "조심하세요.",
+              "reading": "josimhaseyo.",
+              "reading_guide": "조[jo]심[sim]하[ha]세[se]요[yo].",
+              "icon": "⚠️",
+              "gloss": "请小心。",
+              "insight": "「조심」是汉字词“操心/小心”，加上「하세요」就是提醒别人“请当心”的暖心表达。",
+              "fog": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    }
+  }
+}

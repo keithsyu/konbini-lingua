@@ -19,7 +19,7 @@
       "titleZh": "机场交通与购票",
       "icon": "🚆",
       "subtitle": "交通卡买票 · 确认站台与快慢车",
-      "available": false
+      "available": true
     },
     {
       "day": 4,
