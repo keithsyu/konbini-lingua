@@ -1054,7 +1054,7 @@
           "stageIcon": "🍙",
           "bg_image": "/assets/bg/day1/aisle.png",
           "speaker": "🛒",
-          "speechText": "물, 삼각김밥.",
+          "speechText": "물하고 삼각김밥.",
           "scene_note": "冷柜灯光柔和，挑两件夜宵放进购物篮吧。",
           "requiredHotspotCount": 2,
           "hotspots": [
@@ -1101,13 +1101,23 @@
           "tokens": [
             {
               "id": "kr_mul",
-              "text": "물,",
+              "text": "물",
               "reading": "mul",
-              "reading_guide": "물[mul],",
+              "reading_guide": "물[mul]",
               "icon": "💧",
               "gloss": "水",
               "insight": "单字拼读：ㅁ(m)+ㅜ(u)+ㄹ(l)=mul，从上到下三个部件拼出“水”。",
               "fog": true
+            },
+            {
+              "id": "kr_hago",
+              "text": "하고",
+              "reading": "ha-go",
+              "reading_guide": "하[ha]고[go]",
+              "icon": "➕",
+              "gloss": "和",
+              "insight": "韩语口语里最万能的“和”，不管前面有没有收音都能直接加。",
+              "fog": false
             },
             {
               "id": "kr_samgak",
