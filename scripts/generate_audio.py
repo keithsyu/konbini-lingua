@@ -43,6 +43,13 @@ RATE_MAP: dict[str, str] = {
     "kr": "-8%",
 }
 
+# 少数多音汉字/容易被 TTS 误读的词条：仅覆盖送入 TTS 引擎的发音文本，不影响界面显示与 manifest key
+TTS_OVERRIDE_MAP: dict[str, dict[str, str]] = {
+    "jp": {
+        "温めますか？": "あたためますか？",
+    },
+}
+
 # warmup 单字/符号略微放慢，兼顾清晰度与自然听感
 WARMUP_SYMBOL_RATE = "-10%"
 
@@ -222,6 +229,7 @@ async def main() -> None:
             )
 
         # 2. 处理正关与例词音频（<lang>_<sha1>.mp3）
+        override_map = TTS_OVERRIDE_MAP.get(lang_code, {})
         for text in collect_node_texts(lang_pack):
             filename = make_filename(lang_code, text)
             out_file = OUT_DIR / filename
@@ -234,9 +242,10 @@ async def main() -> None:
             if args.warmup_only and out_file.exists() and out_file.stat().st_size > 0:
                 continue
 
+            tts_input = override_map.get(text, text)
             tasks.append(
                 asyncio.create_task(
-                    synthesize_one(sem, text, voice, default_rate, out_file, args.force)
+                    synthesize_one(sem, tts_input, voice, default_rate, out_file, args.force)
                 )
             )
 
