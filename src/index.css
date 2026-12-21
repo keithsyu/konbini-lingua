@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0d1021;
+    font-family: "Inter", "Noto Sans JP", "Noto Sans KR", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+}
+
+@keyframes fogPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgba(251, 146, 60, 0.45);
+  }
+}
+
+@keyframes revealFlash {
+  0% {
+    transform: scale(1.1);
+    filter: brightness(1.55);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.85);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+    box-shadow: 0 0 0 rgba(251, 191, 36, 0);
+  }
+}
+
+@keyframes hotspotBreath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.55);
+    opacity: 0.15;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.fog-chip {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 4px,
+      rgba(15, 23, 42, 0.35) 4px,
+      rgba(15, 23, 42, 0.35) 8px
+    );
+  animation: fogPulse 2.8s ease-in-out infinite;
+}
+
+.just-revealed {
+  animation: revealFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hotspot-ring {
+  animation: hotspotBreath 2.2s ease-in-out infinite;
+}
+
+.hotspot-bubble {
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 原生 <ruby> 辅助注音排版：标准行内文本流 + 基线严格对齐，注音悬浮于正上方且留出字符间距 */
+.lingua-ruby-text {
+  display: inline;
+  line-height: 2.1;
+  vertical-align: baseline;
+}
+
+ruby.lingua-ruby {
+  ruby-position: over;
+  ruby-align: center;
+  vertical-align: baseline;
+  line-height: 1;
+  margin-inline: 0.12em;
+  padding-inline: 0.06em;
+}
+
+ruby.lingua-ruby rt {
+  font-size: 0.56em;
+  line-height: 1.1;
+  font-weight: 500;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.02em;
+  color: rgba(253, 230, 138, 0.9);
+  padding-inline: 0.18em;
+  user-select: none;
+}
+
+ruby.lingua-ruby-en {
+  ruby-position: over;
+  ruby-align: center;
+  vertical-align: baseline;
+  line-height: 1;
+}
+
+ruby.lingua-ruby-en rt {
+  font-size: 0.54em;
+  line-height: 1.1;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.03em;
+  color: rgba(253, 230, 138, 0.88);
+  padding-inline: 0.14em;
+  user-select: none;
+}

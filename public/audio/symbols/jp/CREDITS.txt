@@ -1,0 +1,21 @@
+Kana Keiko — Audio Attribution & Source (audio/*.mp3)
+====================================================
+
+The 104 native Japanese MP3 recordings in this directory
+(46 seion, 20 dakuon, 5 handakuon, and 33 yoon) come from:
+
+  - Dataset:  arsalan-anwari/kana-sounds (Hugging Face)
+  - URL:      https://huggingface.co/datasets/arsalan-anwari/kana-sounds
+  - Origin:   FUN Japanese Learning recordings (used in Kana Trainer)
+  - License:  Creative Commons Attribution 4.0 International (CC BY 4.0)
+              https://creativecommons.org/licenses/by/4.0/
+
+Modifications made for Kana Keiko:
+  - Flattened all 104 clips into a single audio/ folder.
+  - Renamed 9 Yōon clips from Kunrei-shiki to Hepburn to match app IDs:
+      sya/syu/syo -> sha/shu/sho
+      cya/cyu/cyo -> cha/chu/cho
+      zya/zyu/zyo -> ja/ju/jo
+
+Note: While the Kana Keiko source code is licensed under GNU GPL v3.0,
+these audio files remain under their original CC BY 4.0 license.

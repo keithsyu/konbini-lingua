@@ -1,0 +1,1315 @@
+{
+  "day": 1,
+  "version": "1.4.0",
+  "languages": {
+    "jp": {
+      "code": "jp",
+      "label": "日本語",
+      "shortLabel": "日",
+      "speechLang": "ja-JP",
+      "title": "DAY 1 · 深夜のコンビニ",
+      "warmup": {
+        "title": "30 秒日语微热身",
+        "subtitle": "先认 4 个本关最高频的假名，点卡片就能听母语发音",
+        "symbols": [
+          {
+            "char": "お",
+            "sound": "o",
+            "audioId": "o",
+            "ttsText": "お",
+            "mnemonic": "来自汉字「於」的草书，常加在名词前表示礼貌",
+            "exampleWord": "お水",
+            "exampleGloss": "水"
+          },
+          {
+            "char": "あ",
+            "sound": "a",
+            "audioId": "a",
+            "ttsText": "あ",
+            "mnemonic": "来自汉字「安」的草书，张口发清亮的 a 音",
+            "exampleWord": "ありがとう！",
+            "exampleGloss": "谢谢！"
+          },
+          {
+            "char": "い",
+            "sound": "i",
+            "audioId": "i",
+            "ttsText": "イ",
+            "mnemonic": "来自汉字「以」的草书，两笔弯钩发短促的 i 音",
+            "exampleWord": "いらっしゃいませ！",
+            "exampleGloss": "欢迎光临！"
+          },
+          {
+            "char": "か",
+            "sound": "ka",
+            "audioId": "ka",
+            "ttsText": "か",
+            "mnemonic": "来自汉字「加」的草书，放在句尾就把句子变成问句",
+            "exampleWord": "温めますか？",
+            "exampleGloss": "要加热吗？"
+          }
+        ],
+        "quiz": {
+          "prompt": "哪个假名来自汉字「加」，放在句尾能把句子变成问句？",
+          "audioId": "ka",
+          "audioText": "か",
+          "options": ["お", "あ", "か"],
+          "answer": "か",
+          "feedback": "答对了！「か (ka)」放在句尾就是“吗？”，进店马上就能听到。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "outside",
+          "stage": 1,
+          "stageIcon": "🏪",
+          "bg_image": "/assets/bg/day1/store_outside.png",
+          "speaker": "🌙",
+          "speechText": "コンビニだ！",
+          "scene_note": "深夜街头，前方亮着一间还开着灯的便利店。",
+          "hotspots": [
+            {
+              "id": "spot_store",
+              "tokenId": "jp_konbini",
+              "x": 33,
+              "y": 54,
+              "icon": "🏪",
+              "text": "コンビニ",
+              "reading": "konbini",
+              "gloss": "便利店",
+              "insight": "英语 convenience store 的日式四拍缩略（kon-bi-ni），日语很爱把长外来语砍成四拍。"
+            },
+            {
+              "id": "spot_vending",
+              "tokenId": "jp_jihanki",
+              "x": 9,
+              "y": 66,
+              "icon": "🥤",
+              "text": "自販機",
+              "reading": "じはんき · jihanki",
+              "reading_guide": "自[じ]販[はん]機[き]",
+              "gloss": "自动售货机",
+              "insight": "「自動販売機」的缩写，汉字直接对应中文“自动贩卖机”，省去中间两字更顺口。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_konbini",
+              "text": "コンビニ",
+              "reading": "konbini",
+              "icon": "🏪",
+              "gloss": "便利店",
+              "insight": "英语 convenience store 的日式四拍缩略（kon-bi-ni），日语很爱把长外来语砍成四拍。",
+              "fog": true
+            },
+            { "id": "jp_da", "text": "だ！", "reading": "da", "icon": "✨", "gloss": "是！", "fog": false }
+          ],
+          "choices": [
+            {
+              "id": "go_in",
+              "gesture": "🚪",
+              "text": "入る",
+              "reading": "はいる · hairu",
+              "reading_guide": "入[はい]る",
+              "gloss": "进去",
+              "scene_note": "推开自动玻璃门，迎面吹来凉爽的冷气。",
+              "insight": "汉字写作「入」，记住“进门”这个动作就是 hairu。",
+              "unlockTokenIds": ["jp_konbini"],
+              "nextNodeId": "entrance"
+            }
+          ]
+        },
+        {
+          "id": "entrance",
+          "stage": 2,
+          "stageIcon": "🔔",
+          "bg_image": "/assets/bg/day1/entrance.png",
+          "speaker": "🛎️",
+          "speechText": "いらっしゃいませ！",
+          "scene_note": "自动门滑开，门铃叮咚响起，店员朝你微微欠身。",
+          "hotspots": [
+            {
+              "id": "spot_door",
+              "tokenId": "jp_doa",
+              "x": 33,
+              "y": 42,
+              "icon": "🚪",
+              "text": "ドア",
+              "reading": "doa",
+              "gloss": "门",
+              "insight": "直接音译自英语 door，外来词统一用折线感更强的片假名书写。"
+            },
+            {
+              "id": "spot_umbrella",
+              "tokenId": "jp_kasa",
+              "x": 15,
+              "y": 73,
+              "icon": "☂️",
+              "text": "傘",
+              "reading": "かさ · kasa",
+              "reading_guide": "傘[かさ]",
+              "gloss": "雨伞"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_irasshaimase",
+              "text": "いらっしゃいませ！",
+              "reading": "irasshaimase",
+              "icon": "🙇",
+              "gloss": "欢迎光临！",
+              "insight": "由敬语动词「いらっしゃる（来/在）」变形而来，原意“您大驾光临”，日本进店标配。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "nod_greet",
+              "gesture": "👋",
+              "text": "こんばんは",
+              "reading": "konbanwa",
+              "gloss": "晚上好",
+              "scene_note": "你朝店员轻轻点头打招呼。",
+              "insight": "汉字是「今晩は（今晚呢……）」，原本省略了后半句寒暄，久而久之成了“晚上好”。",
+              "unlockTokenIds": ["jp_irasshaimase"],
+              "nextNodeId": "aisle"
+            }
+          ]
+        },
+        {
+          "id": "aisle",
+          "stage": 3,
+          "stageIcon": "🍙",
+          "bg_image": "/assets/bg/day1/aisle.png",
+          "speaker": "🛒",
+          "speechText": "お水と、おにぎり。",
+          "scene_note": "冷柜灯光柔和，挑两件夜宵放进购物篮吧。",
+          "requiredHotspotCount": 2,
+          "hotspots": [
+            {
+              "id": "onigiri",
+              "tokenId": "jp_onigiri",
+              "x": 16,
+              "y": 47,
+              "icon": "🍙",
+              "text": "おにぎり",
+              "reading": "onigiri",
+              "gloss": "饭团",
+              "insight": "词根是动词「握る（用手捏）」+ 礼貌前缀「お」，直译就是“用手捏出来的米团”。",
+              "addToBasket": true
+            },
+            {
+              "id": "water",
+              "tokenId": "jp_omizu",
+              "x": 41,
+              "y": 62,
+              "icon": "💧",
+              "text": "お水",
+              "reading": "おみず · omizu",
+              "reading_guide": "お水[みず]",
+              "gloss": "水",
+              "insight": "「水（みず）」前加美化前缀「お」，点单或口语说「お水」更柔和礼貌。",
+              "addToBasket": true
+            },
+            {
+              "id": "bento",
+              "tokenId": "jp_bento",
+              "x": 18,
+              "y": 78,
+              "icon": "🍱",
+              "text": "お弁当",
+              "reading": "おべんとう · obentou",
+              "reading_guide": "お弁[べん]当[とう]",
+              "gloss": "便当",
+              "insight": "汉字「弁当」源自古汉语“便当（方便）”，加前缀「お」指方便携带的一人份餐盒。",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_omizu",
+              "text": "お水",
+              "reading": "おみず · omizu",
+              "reading_guide": "お水[みず]",
+              "icon": "💧",
+              "gloss": "水",
+              "insight": "「水（みず）」前加美化前缀「お」，点单或口语说「お水」更柔和礼貌。",
+              "fog": true
+            },
+            { "id": "jp_to_1", "text": "と、", "reading": "to", "icon": "➕", "gloss": "和", "fog": false },
+            {
+              "id": "jp_onigiri",
+              "text": "おにぎり。",
+              "reading": "onigiri",
+              "icon": "🍙",
+              "gloss": "饭团",
+              "insight": "词根是动词「握る（用手捏）」+ 礼貌前缀「お」，直译就是“用手捏出来的米团”。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "go_checkout",
+              "gesture": "🧺➡️",
+              "text": "レジへ行く",
+              "reading": "れじへいく · reji e iku",
+              "reading_guide": "レジへ行[い]く",
+              "gloss": "去收银台",
+              "scene_note": "拎起购物篮走向收银台。",
+              "insight": "「レジ」是英语 cash register 的前两拍缩略，「へ」指向方向，“往收银台去”。",
+              "unlockTokenIds": ["jp_omizu", "jp_onigiri"],
+              "nextNodeId": "counter_heat"
+            }
+          ]
+        },
+        {
+          "id": "counter_heat",
+          "stage": 4,
+          "stageIcon": "♨️",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "温めますか？",
+          "scene_note": "收银台旁飘来炸物和关东煮的香气，店员看着商品询问。",
+          "hotspots": [
+            {
+              "id": "spot_snack",
+              "tokenId": "jp_hot",
+              "x": 21,
+              "y": 47,
+              "icon": "🍗",
+              "text": "ホットスナック",
+              "reading": "hotto sunakku",
+              "gloss": "热食小吃",
+              "insight": "音译英语 hot snack，专指日本便利店收银台旁保温柜里的炸鸡、可乐饼等。"
+            },
+            {
+              "id": "spot_oden",
+              "tokenId": "jp_oden",
+              "x": 33,
+              "y": 58,
+              "icon": "🍢",
+              "text": "おでん",
+              "reading": "oden",
+              "gloss": "关东煮",
+              "insight": "源自「田楽（烤豆腐串）」，去掉后半加前缀「お」，演变成高汤炖煮的关东煮。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_atatamemasuka",
+              "text": "温めますか？",
+              "reading": "あたためますか · atatamemasu ka",
+              "reading_guide": "温[あたた]めますか？",
+              "icon": "🔥",
+              "gloss": "要加热吗？",
+              "insight": "词根「温める（弄暖和）」+ 礼貌疑问「ますか」，句尾加「か」就变成问句。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "heat_yes",
+              "gesture": "🔥🙆",
+              "text": "お願いします",
+              "reading": "おねがいします · onegaishimasu",
+              "reading_guide": "お願[ねが]いします",
+              "gloss": "拜托了",
+              "insight": "「お」+「願い（请求）」+「します（做）」，点单、拜托加热都能用的万能礼貌句。",
+              "unlockTokenIds": ["jp_atatamemasuka"],
+              "nextNodeId": "counter_bag"
+            },
+            {
+              "id": "heat_no",
+              "gesture": "❄️🙅",
+              "text": "大丈夫です",
+              "reading": "だいじょうぶです · daijoubu desu",
+              "reading_guide": "大[だい]丈[じょう]夫[ぶ]です",
+              "gloss": "没关系",
+              "insight": "汉字「大丈夫」原意“结实可靠”，拒绝服务时表示“没问题/不用了”，更委婉。",
+              "unlockTokenIds": ["jp_atatamemasuka"],
+              "nextNodeId": "counter_bag"
+            }
+          ]
+        },
+        {
+          "id": "counter_bag",
+          "stage": 4,
+          "stageIcon": "🛍️",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "袋はいりますか？",
+          "scene_note": "滴声扫码完成，店员指了指柜台旁的塑料袋。",
+          "hotspots": [
+            {
+              "id": "spot_oden_2",
+              "tokenId": "jp_oden",
+              "x": 33,
+              "y": 58,
+              "icon": "🍢",
+              "text": "おでん",
+              "reading": "oden",
+              "gloss": "关东煮",
+              "insight": "源自「田楽（烤豆腐串）」，去掉后半加前缀「お」，演变成高汤炖煮的关东煮。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_fukuro",
+              "text": "袋",
+              "reading": "ふくろ · fukuro",
+              "reading_guide": "袋[ふくろ]",
+              "icon": "🛍️",
+              "gloss": "袋子",
+              "fog": true
+            },
+            { "id": "jp_wa_1", "text": "は", "reading": "wa", "icon": "·", "gloss": "（助词）", "fog": false },
+            {
+              "id": "jp_irimasuka",
+              "text": "いりますか？",
+              "reading": "irimasu ka",
+              "icon": "❓",
+              "gloss": "需要吗？",
+              "insight": "动词「要る（需要）」的礼貌疑问形，结账时几乎必听的高频句尾。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "bag_yes",
+              "gesture": "🛍️👌",
+              "text": "一枚ください",
+              "reading": "いちまいください · ichimai kudasai",
+              "reading_guide": "一[いち]枚[まい]ください",
+              "gloss": "请给我一个",
+              "insight": "「枚（まい）」专数扁平薄物（纸、袋子、硬币），「ください」表示“请给我”。",
+              "unlockTokenIds": ["jp_fukuro", "jp_irimasuka"],
+              "nextNodeId": "counter_done"
+            },
+            {
+              "id": "bag_no",
+              "gesture": "🎒🙅",
+              "text": "いらないです",
+              "reading": "iranai desu",
+              "gloss": "不需要",
+              "insight": "「要る（需要）」的否定形「要らない」+ 礼貌词尾「です」，结账拒绝袋子超高频。",
+              "unlockTokenIds": ["jp_fukuro", "jp_irimasuka"],
+              "nextNodeId": "counter_done"
+            }
+          ]
+        },
+        {
+          "id": "counter_done",
+          "stage": 4,
+          "stageIcon": "✨",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "ありがとうございます！",
+          "scene_note": "结完账，你接过夜宵准备离开。",
+          "tokens": [
+            {
+              "id": "jp_arigatou",
+              "text": "ありがとうございます！",
+              "reading": "arigatou gozaimasu",
+              "icon": "🙏",
+              "gloss": "非常感谢！",
+              "insight": "源自「有り難い（难得）」，原意“承蒙难得的好意”，加「ございます」成正式道谢。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "finish_day1",
+              "gesture": "✨🙌",
+              "text": "ありがとう！",
+              "reading": "arigatou",
+              "gloss": "谢谢！",
+              "scene_note": "你道谢后转身步入夜色。",
+              "insight": "「ありがとうございます」去掉后半截就是轻松口语版，对朋友或离店随口道谢都能用。",
+              "unlockTokenIds": ["jp_arigatou"],
+              "nextNodeId": "COMPLETED"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "code": "en",
+      "label": "English",
+      "shortLabel": "英",
+      "speechLang": "en-US",
+      "title": "DAY 1 · Midnight Store",
+      "warmup": {
+        "title": "30 秒英语拼读微热身",
+        "subtitle": "不用死背音标，先记住 4 个本关最常用的字母发音规律",
+        "symbols": [
+          {
+            "char": "s",
+            "sound": "丝 /s/",
+            "audioId": "s",
+            "ttsText": "suh",
+            "mnemonic": "像弯弯的小蛇，发出轻嘶的 s 音",
+            "exampleWord": "convenience store",
+            "exampleGloss": "便利店"
+          },
+          {
+            "char": "t",
+            "sound": "特 /t/",
+            "audioId": "t",
+            "ttsText": "tuh",
+            "mnemonic": "像小十字架，舌尖轻弹上齿龈发清脆的 t 音",
+            "exampleWord": "Heat it up?",
+            "exampleGloss": "加热一下吗？"
+          },
+          {
+            "char": "ch",
+            "sound": "吃 /tʃ/",
+            "audioId": "ch",
+            "ttsText": "chuh",
+            "mnemonic": "c 和 h 牵手后不再各读各的，合起来发清脆的“吃”音",
+            "exampleWord": "Go to checkout",
+            "exampleGloss": "去结账"
+          },
+          {
+            "char": "ee",
+            "sound": "长音衣 /iː/",
+            "audioId": "ee",
+            "ttsText": "ee",
+            "mnemonic": "两个 e 并排拉长音，像微笑拉长发“衣—”",
+            "exampleWord": "Need",
+            "exampleGloss": "需要"
+          }
+        ],
+        "quiz": {
+          "prompt": "哪组字母组合在一起时，会发出清脆的「吃」音（如 checkout）？",
+          "audioId": "ch",
+          "audioText": "chuh",
+          "options": ["s", "t", "ch"],
+          "answer": "ch",
+          "feedback": "答对了！看到 ch 就联想到清脆的“吃”音，记住 checkout 轻松多了。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "outside",
+          "stage": 1,
+          "stageIcon": "🏪",
+          "bg_image": "/assets/bg/day1/store_outside.png",
+          "speaker": "🌙",
+          "speechText": "A late-night convenience store!",
+          "scene_note": "深夜街头，前方亮着一间还开着灯的便利店。",
+          "hotspots": [
+            {
+              "id": "spot_store",
+              "tokenId": "en_store",
+              "x": 33,
+              "y": 54,
+              "icon": "🏪",
+              "text": "convenience store",
+              "reading": "/kənˈviːniəns stɔːr/",
+              "reading_guide": "con·VE·nience STORE",
+              "gloss": "便利店",
+              "insight": "词根 con-（一起）+ ven（来）→ 东西都“凑在一起”就很方便（convenience）。"
+            },
+            {
+              "id": "spot_vending",
+              "tokenId": "en_vending",
+              "x": 9,
+              "y": 66,
+              "icon": "🥤",
+              "text": "vending machine",
+              "reading": "/ˈvendɪŋ məˈʃiːn/",
+              "reading_guide": "VEN·ding ma·CHINE",
+              "gloss": "自动售货机",
+              "insight": "词根 vend- = 售卖（同 vendor 摊贩），machine = 机器，即“自动售卖的机器”。"
+            }
+          ],
+          "tokens": [
+            { "id": "en_a", "text": "A", "reading": "/ə/", "icon": "·", "gloss": "一家", "fog": false },
+            {
+              "id": "en_midnight",
+              "text": "late-night",
+              "reading": "/ˌleɪt ˈnaɪt/",
+              "reading_guide": "LATE·night",
+              "icon": "🌙",
+              "gloss": "深夜",
+              "insight": "late（晚）+ night（夜）用连字符合成形容词，地道形容“深夜营业的店”。",
+              "fog": true
+            },
+            {
+              "id": "en_store",
+              "text": "convenience store!",
+              "reading": "/kənˈviːniəns stɔːr/",
+              "reading_guide": "con·VE·nience STORE",
+              "icon": "🏪",
+              "gloss": "便利店！",
+              "insight": "词根 con-（一起）+ ven（来）→ 东西都“凑在一起”就很方便（convenience）。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "go_in",
+              "gesture": "🚪",
+              "text": "Go inside",
+              "reading": "/ɡoʊ ɪnˈsaɪd/",
+              "reading_guide": "go in·SIDE",
+              "gloss": "走进去",
+              "scene_note": "推开自动玻璃门，迎面吹来凉爽的冷气。",
+              "insight": "in（里面）+ side（那一侧）= inside，画面就是“走到里面那一侧去”。",
+              "unlockTokenIds": ["en_midnight", "en_store"],
+              "nextNodeId": "entrance"
+            }
+          ]
+        },
+        {
+          "id": "entrance",
+          "stage": 2,
+          "stageIcon": "🔔",
+          "bg_image": "/assets/bg/day1/entrance.png",
+          "speaker": "🛎️",
+          "speechText": "Welcome in!",
+          "scene_note": "自动门滑开，门铃叮咚响起，店员微笑着看向你。",
+          "hotspots": [
+            {
+              "id": "spot_door",
+              "tokenId": "en_door",
+              "x": 33,
+              "y": 42,
+              "icon": "🚪",
+              "text": "door",
+              "reading": "/dɔːr/",
+              "gloss": "门"
+            },
+            {
+              "id": "spot_umbrella",
+              "tokenId": "en_umbrella",
+              "x": 15,
+              "y": 73,
+              "icon": "☂️",
+              "text": "umbrella",
+              "reading": "/ʌmˈbrelə/",
+              "reading_guide": "um·BREL·la",
+              "gloss": "雨伞",
+              "insight": "来自拉丁词根 umbra（阴影），最早指撑开遮太阳的“小阴影”，后来也指雨伞。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_welcome",
+              "text": "Welcome in!",
+              "reading": "/ˈwelkəm ɪn/",
+              "reading_guide": "WEL·come IN",
+              "icon": "🙇",
+              "gloss": "欢迎光临！",
+              "insight": "well（好）+ come（来）演化成 welcome，加个 in 更有“请进店里来”的亲切感。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "nod_greet",
+              "gesture": "👋",
+              "text": "Hi there!",
+              "reading": "/haɪ ðer/",
+              "gloss": "嗨，你好！",
+              "scene_note": "你轻轻挥手回应店员。",
+              "insight": "在 Hi 后顺口加一个 there，语气比单说 Hi 更自然热情。",
+              "unlockTokenIds": ["en_welcome"],
+              "nextNodeId": "aisle"
+            }
+          ]
+        },
+        {
+          "id": "aisle",
+          "stage": 3,
+          "stageIcon": "🍙",
+          "bg_image": "/assets/bg/day1/aisle.png",
+          "speaker": "🛒",
+          "speechText": "Water and a rice ball.",
+          "scene_note": "冷柜灯光柔和，挑两件夜宵放进购物篮吧。",
+          "requiredHotspotCount": 2,
+          "hotspots": [
+            {
+              "id": "onigiri",
+              "tokenId": "en_riceball",
+              "x": 16,
+              "y": 47,
+              "icon": "🍙",
+              "text": "rice ball",
+              "reading": "/raɪs bɔːl/",
+              "reading_guide": "RICE ball",
+              "gloss": "饭团",
+              "insight": "直白的画面构词：rice（米饭）+ ball（球/团），一听就能拼出饭团的样子。",
+              "addToBasket": true
+            },
+            {
+              "id": "water",
+              "tokenId": "en_water",
+              "x": 41,
+              "y": 62,
+              "icon": "💧",
+              "text": "water",
+              "reading": "/ˈwɔːtər/",
+              "reading_guide": "WA·ter",
+              "gloss": "水",
+              "addToBasket": true
+            },
+            {
+              "id": "bento",
+              "tokenId": "en_bento",
+              "x": 18,
+              "y": 78,
+              "icon": "🍱",
+              "text": "bento box",
+              "reading": "/ˈbentoʊ bɑːks/",
+              "reading_guide": "BEN·to box",
+              "gloss": "盒装便当",
+              "insight": "bento 借自日语「弁当」，英语习惯补上 box，指装好饭菜的“盒装便当”。",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_water",
+              "text": "Water",
+              "reading": "/ˈwɔːtər/",
+              "reading_guide": "WA·ter",
+              "icon": "💧",
+              "gloss": "水",
+              "fog": true
+            },
+            { "id": "en_and", "text": "and a", "reading": "/ænd ə/", "icon": "➕", "gloss": "和一个", "fog": false },
+            {
+              "id": "en_riceball",
+              "text": "rice ball.",
+              "reading": "/raɪs bɔːl/",
+              "reading_guide": "RICE ball",
+              "icon": "🍙",
+              "gloss": "饭团。",
+              "insight": "直白的画面构词：rice（米饭）+ ball（球/团），一听就能拼出饭团的样子。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "go_checkout",
+              "gesture": "🧺➡️",
+              "text": "Go to checkout",
+              "reading": "/ɡoʊ tuː ˈtʃekaʊt/",
+              "reading_guide": "go to CHECK·out",
+              "gloss": "去结账",
+              "scene_note": "拎起购物篮走向收银台。",
+              "insight": "check（核对结清）+ out（出去），超市里“核对完离开”的地方就是结账处。",
+              "unlockTokenIds": ["en_water", "en_riceball"],
+              "nextNodeId": "counter_heat"
+            }
+          ]
+        },
+        {
+          "id": "counter_heat",
+          "stage": 4,
+          "stageIcon": "♨️",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "Heat it up?",
+          "scene_note": "收银台旁飘来热食和热汤的香气，店员拿起商品询问。",
+          "hotspots": [
+            {
+              "id": "spot_snack",
+              "tokenId": "en_snack",
+              "x": 21,
+              "y": 47,
+              "icon": "🍗",
+              "text": "hot snack",
+              "reading": "/hɑːt snæk/",
+              "gloss": "热食小吃"
+            },
+            {
+              "id": "spot_oden",
+              "tokenId": "en_soup",
+              "x": 33,
+              "y": 58,
+              "icon": "🍢",
+              "text": "hot soup",
+              "reading": "/hɑːt suːp/",
+              "gloss": "热汤"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_heat",
+              "text": "Heat it up?",
+              "reading": "/hiːt ɪt ʌp/",
+              "reading_guide": "HEAT it UP",
+              "icon": "🔥",
+              "gloss": "加热一下吗？",
+              "insight": "heat（加热）+ up（彻底），动词加 up 常带“加热透”的画面感，口语省去开头主语。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "heat_yes",
+              "gesture": "🔥🙆",
+              "text": "Yes, please!",
+              "reading": "/jes pliːz/",
+              "gloss": "好的，请吧！",
+              "unlockTokenIds": ["en_heat"],
+              "nextNodeId": "counter_bag"
+            },
+            {
+              "id": "heat_no",
+              "gesture": "❄️🙅",
+              "text": "No thanks.",
+              "reading": "/noʊ θæŋks/",
+              "gloss": "不用了，谢谢。",
+              "insight": "英语拒绝别人好意时，在 No 后顺口补一句 thanks，礼貌又不生硬。",
+              "unlockTokenIds": ["en_heat"],
+              "nextNodeId": "counter_bag"
+            }
+          ]
+        },
+        {
+          "id": "counter_bag",
+          "stage": 4,
+          "stageIcon": "🛍️",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "Need a bag?",
+          "scene_note": "扫码完成，店员指了指柜台旁的塑料袋。",
+          "hotspots": [
+            {
+              "id": "spot_oden_2",
+              "tokenId": "en_soup",
+              "x": 33,
+              "y": 58,
+              "icon": "🍢",
+              "text": "hot soup",
+              "reading": "/hɑːt suːp/",
+              "gloss": "热汤"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_need",
+              "text": "Need",
+              "reading": "/niːd/",
+              "icon": "❓",
+              "gloss": "需要",
+              "insight": "店员高频口语常省掉开头的 Do you，直接用 Need 提问，两个 e 发长音“衣—”。",
+              "fog": true
+            },
+            { "id": "en_a_2", "text": "a", "reading": "/ə/", "icon": "·", "gloss": "一个", "fog": false },
+            { "id": "en_bag", "text": "bag?", "reading": "/bæɡ/", "icon": "🛍️", "gloss": "袋子吗？", "fog": true }
+          ],
+          "choices": [
+            {
+              "id": "bag_yes",
+              "gesture": "🛍️👌",
+              "text": "One bag, please.",
+              "reading": "/wʌn bæɡ pliːz/",
+              "reading_guide": "ONE bag, PLEASE",
+              "gloss": "请给我一个袋子。",
+              "insight": "英语点单不必憋长句，“数量 + 物品 + please”就是最地道礼貌的万能模板。",
+              "unlockTokenIds": ["en_need", "en_bag"],
+              "nextNodeId": "counter_done"
+            },
+            {
+              "id": "bag_no",
+              "gesture": "🎒🙅",
+              "text": "No bag, thanks.",
+              "reading": "/noʊ bæɡ θæŋks/",
+              "gloss": "不用袋子，谢谢。",
+              "unlockTokenIds": ["en_need", "en_bag"],
+              "nextNodeId": "counter_done"
+            }
+          ]
+        },
+        {
+          "id": "counter_done",
+          "stage": 4,
+          "stageIcon": "✨",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "Thank you!",
+          "scene_note": "结完账，你接过夜宵准备离开。",
+          "tokens": [
+            {
+              "id": "en_thank_you",
+              "text": "Thank you!",
+              "reading": "/θæŋk juː/",
+              "reading_guide": "THANK you",
+              "icon": "🙏",
+              "gloss": "谢谢你！",
+              "insight": "thank 与 think（铭记）同源，“感谢”本质上是“我会把你的好意记在心里”。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "finish_day1",
+              "gesture": "✨🙌",
+              "text": "Thanks! Bye!",
+              "reading": "/θæŋks baɪ/",
+              "gloss": "谢谢！再见！",
+              "scene_note": "你道谢告别后走出店门。",
+              "unlockTokenIds": ["en_thank_you"],
+              "nextNodeId": "COMPLETED"
+            }
+          ]
+        }
+      ]
+    },
+    "kr": {
+      "code": "kr",
+      "label": "한국어",
+      "shortLabel": "韩",
+      "speechLang": "ko-KR",
+      "title": "DAY 1 · 심야 편의점",
+      "warmup": {
+        "title": "30 秒韩语方块字微热身",
+        "subtitle": "韩字不是天书，而是像积木一样拼起来的拼音！先认 4 个核心符号",
+        "symbols": [
+          {
+            "char": "ㅁ",
+            "sound": "m",
+            "audioId": "m",
+            "ttsText": "마",
+            "mnemonic": "像张开的嘴巴（口），发出嘴唇闭合的 m 音（注：在词首听起来略像 b，是地道韩国人口音）",
+            "exampleWord": "물",
+            "exampleGloss": "水"
+          },
+          {
+            "char": "ㄴ",
+            "sound": "n",
+            "audioId": "n",
+            "ttsText": "나",
+            "mnemonic": "像侧面的鼻子（Nose），发出鼻音 n（注：在词首听起来略像 d，是地道韩国人口音）",
+            "exampleWord": "네, 하나 주세요",
+            "exampleGloss": "好的，请给我一个"
+          },
+          {
+            "char": "ㅅ",
+            "sound": "s",
+            "audioId": "s",
+            "ttsText": "사",
+            "mnemonic": "像双脚站立的人，发出轻快的 s 音",
+            "exampleWord": "삼각김밥",
+            "exampleGloss": "三角饭团"
+          },
+          {
+            "char": "ㅇ",
+            "sound": "开头不发音",
+            "audioId": "ng",
+            "ttsText": "아",
+            "mnemonic": "像空圆圈，放在字的左上角不发音只占位，放在底端发 ng",
+            "exampleWord": "어묵",
+            "exampleGloss": "鱼饼"
+          }
+        ],
+        "quiz": {
+          "prompt": "哪个韩语符号像张开的嘴巴（口），发 m 的音？",
+          "audioId": "m",
+          "audioText": "마",
+          "options": ["ㅁ", "ㄴ", "ㅅ"],
+          "answer": "ㅁ",
+          "feedback": "太棒了！ㅁ 像嘴巴发 m，马上在店里看到 물(水)、문(门) 你一眼就能认出！"
+        }
+      },
+      "nodes": [
+        {
+          "id": "outside",
+          "stage": 1,
+          "stageIcon": "🏪",
+          "bg_image": "/assets/bg/day1/store_outside.png",
+          "speaker": "🌙",
+          "speechText": "편의점이다!",
+          "scene_note": "深夜街头，前方亮着一间还开着灯的便利店。",
+          "hotspots": [
+            {
+              "id": "spot_store",
+              "tokenId": "kr_pyeonuijeom",
+              "x": 33,
+              "y": 54,
+              "icon": "🏪",
+              "text": "편의점",
+              "reading": "pyeon-ui-jeom",
+              "reading_guide": "편[pyeon]의[ui]점[jeom]",
+              "gloss": "便利店",
+              "insight": "汉字词「便宜店（便利店）」：편+의+점，读音和中文“便宜店”非常接近。"
+            },
+            {
+              "id": "spot_vending",
+              "tokenId": "kr_japangi",
+              "x": 9,
+              "y": 66,
+              "icon": "🥤",
+              "text": "자판기",
+              "reading": "ja-pan-gi",
+              "reading_guide": "자[ja]판[pan]기[gi]",
+              "gloss": "自动售货机",
+              "insight": "汉字词「自販機」：자(ㅈ+ㅏ)+판(ㅍ+ㅏ+ㄴ)+기(ㄱ+ㅣ)，逐块拼读即可。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_pyeonuijeom",
+              "text": "편의점",
+              "reading": "pyeon-ui-jeom",
+              "reading_guide": "편[pyeon]의[ui]점[jeom]",
+              "icon": "🏪",
+              "gloss": "便利店",
+              "insight": "汉字词「便宜店（便利店）」：편+의+점，读音和中文“便宜店”非常接近。",
+              "fog": true
+            },
+            {
+              "id": "kr_ida",
+              "text": "이다!",
+              "reading": "i-da",
+              "reading_guide": "이[i]다[da]!",
+              "icon": "✨",
+              "gloss": "是！",
+              "fog": false
+            }
+          ],
+          "choices": [
+            {
+              "id": "go_in",
+              "gesture": "🚪",
+              "text": "들어가기",
+              "reading": "deul-eo-ga-gi",
+              "reading_guide": "들[deul]어[eo]가[ga]기[gi]",
+              "gloss": "进去",
+              "scene_note": "推开自动玻璃门，迎面吹来凉爽的冷气。",
+              "insight": "들（进）+ 어가（去）+ 기（名词词尾），韩语动词常按“动作+方向”拼接。",
+              "unlockTokenIds": ["kr_pyeonuijeom"],
+              "nextNodeId": "entrance"
+            }
+          ]
+        },
+        {
+          "id": "entrance",
+          "stage": 2,
+          "stageIcon": "🔔",
+          "bg_image": "/assets/bg/day1/entrance.png",
+          "speaker": "🛎️",
+          "speechText": "어서 오세요!",
+          "scene_note": "自动门滑开，门铃叮咚响起，店员朝你打招呼。",
+          "hotspots": [
+            {
+              "id": "spot_door",
+              "tokenId": "kr_mun",
+              "x": 33,
+              "y": 42,
+              "icon": "🚪",
+              "text": "문",
+              "reading": "mun",
+              "reading_guide": "문[mun]",
+              "gloss": "门",
+              "insight": "汉字词「門」：ㅁ(m)+ㅜ(u)+ㄴ(n)=mun，方框 ㅁ 像门框，读音也酷似中文“门”。"
+            },
+            {
+              "id": "spot_umbrella",
+              "tokenId": "kr_usan",
+              "x": 15,
+              "y": 73,
+              "icon": "☂️",
+              "text": "우산",
+              "reading": "u-san",
+              "reading_guide": "우[u]산[san]",
+              "gloss": "雨伞",
+              "insight": "汉字词「雨傘」：우(ㅇ不发音+ㅜ)+산(ㅅ+ㅏ+ㄴ)=u-san，和中文高度对应。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_eoseo",
+              "text": "어서 오세요!",
+              "reading": "eo-seo o-se-yo",
+              "reading_guide": "어[eo]서[seo] 오[o]세[se]요[yo]!",
+              "icon": "🙇",
+              "gloss": "欢迎光临！",
+              "insight": "어서（快/请）+ 오세요（请来，词根 오=来），直译“请快进来！”，韩国进店标配。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "nod_greet",
+              "gesture": "👋",
+              "text": "안녕하세요",
+              "reading": "an-nyeong-ha-se-yo",
+              "reading_guide": "안[an]녕[nyeong]하[ha]세[se]요[yo]",
+              "gloss": "你好",
+              "scene_note": "你朝店员轻轻点头问好。",
+              "insight": "汉字词「安寧（안녕）」+ 敬语「하세요（您可好）」，直译“您安宁吗？”。",
+              "unlockTokenIds": ["kr_eoseo"],
+              "nextNodeId": "aisle"
+            }
+          ]
+        },
+        {
+          "id": "aisle",
+          "stage": 3,
+          "stageIcon": "🍙",
+          "bg_image": "/assets/bg/day1/aisle.png",
+          "speaker": "🛒",
+          "speechText": "물, 삼각김밥.",
+          "scene_note": "冷柜灯光柔和，挑两件夜宵放进购物篮吧。",
+          "requiredHotspotCount": 2,
+          "hotspots": [
+            {
+              "id": "onigiri",
+              "tokenId": "kr_samgak",
+              "x": 16,
+              "y": 47,
+              "icon": "🍙",
+              "text": "삼각김밥",
+              "reading": "sam-gak-gim-bap",
+              "reading_guide": "삼[sam]각[gak]김[gim]밥[bap]",
+              "gloss": "三角饭团",
+              "insight": "汉字词「三角（삼각）」+ 固有词「김（紫菜）+ 밥（米饭）」，四字拼出“三角紫菜饭”。",
+              "addToBasket": true
+            },
+            {
+              "id": "water",
+              "tokenId": "kr_mul",
+              "x": 41,
+              "y": 62,
+              "icon": "💧",
+              "text": "물",
+              "reading": "mul",
+              "reading_guide": "물[mul]",
+              "gloss": "水",
+              "insight": "单字拼读：ㅁ(m)+ㅜ(u)+ㄹ(l)=mul，从上到下三个部件拼出“水”。",
+              "addToBasket": true
+            },
+            {
+              "id": "bento",
+              "tokenId": "kr_dosirak",
+              "x": 18,
+              "y": 78,
+              "icon": "🍱",
+              "text": "도시락",
+              "reading": "do-si-rak",
+              "reading_guide": "도[do]시[si]락[rak]",
+              "gloss": "便当",
+              "insight": "拆拼 도(ㄷ+ㅗ)+시(ㅅ+ㅣ)+락(ㄹ+ㅏ+ㄱ)，韩语固有词，指方便携带的便当餐盒。",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_mul",
+              "text": "물,",
+              "reading": "mul",
+              "reading_guide": "물[mul],",
+              "icon": "💧",
+              "gloss": "水",
+              "insight": "单字拼读：ㅁ(m)+ㅜ(u)+ㄹ(l)=mul，从上到下三个部件拼出“水”。",
+              "fog": true
+            },
+            {
+              "id": "kr_samgak",
+              "text": "삼각김밥.",
+              "reading": "sam-gak-gim-bap",
+              "reading_guide": "삼[sam]각[gak]김[gim]밥[bap].",
+              "icon": "🍙",
+              "gloss": "三角饭团",
+              "insight": "汉字词「三角（삼각）」+ 固有词「김（紫菜）+ 밥（米饭）」，四字拼出“三角紫菜饭”。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "go_checkout",
+              "gesture": "🧺➡️",
+              "text": "계산하러 가기",
+              "reading": "gye-san-ha-reo ga-gi",
+              "reading_guide": "계[gye]산[san]하[ha]러[reo] 가[ga]기[gi]",
+              "gloss": "去结账",
+              "scene_note": "拎起购物篮走向收银台。",
+              "insight": "「계산」是汉字词「計算（结账）」，「-하러 가기」表“为了……而去”。",
+              "unlockTokenIds": ["kr_mul", "kr_samgak"],
+              "nextNodeId": "counter_heat"
+            }
+          ]
+        },
+        {
+          "id": "counter_heat",
+          "stage": 4,
+          "stageIcon": "♨️",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "데워 드릴까요?",
+          "scene_note": "收银台旁飘来炸物和鱼饼的香气，店员看着商品询问。",
+          "hotspots": [
+            {
+              "id": "spot_snack",
+              "tokenId": "kr_twigim",
+              "x": 21,
+              "y": 47,
+              "icon": "🍗",
+              "text": "튀김",
+              "reading": "twi-gim",
+              "reading_guide": "튀[twi]김[gim]",
+              "gloss": "炸物",
+              "insight": "动词「튀기다（油炸）」的名词形：튀(ㅌ+ㅟ)+김(ㄱ+ㅣ+ㅁ)，泛指酥脆炸物。"
+            },
+            {
+              "id": "spot_oden",
+              "tokenId": "kr_eomuk",
+              "x": 33,
+              "y": 58,
+              "icon": "🍢",
+              "text": "어묵",
+              "reading": "eo-muk",
+              "reading_guide": "어[eo]묵[muk]",
+              "gloss": "鱼饼",
+              "insight": "어（汉字「魚」）+ 묵（糕/冻状物），字面即“鱼肉做的糕”，韩式鱼饼串。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_dewo",
+              "text": "데워 드릴까요?",
+              "reading": "de-wo deu-ril-kka-yo",
+              "reading_guide": "데[de]워[wo] 드[deu]릴[ril]까[kka]요[yo]?",
+              "icon": "🔥",
+              "gloss": "要帮您加热吗？",
+              "insight": "데워（加热）+ 드릴까요（我为您……好吗？），店员主动服务的经典敬语句尾。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "heat_yes",
+              "gesture": "🔥🙆",
+              "text": "네, 데워 주세요",
+              "reading": "ne, de-wo ju-se-yo",
+              "reading_guide": "네[ne], 데[de]워[wo] 주[ju]세[se]요[yo]",
+              "gloss": "好的，请帮我加热",
+              "insight": "네（好的）+ 데워（加热）+ 주세요（请帮我），复用店员的动词 데워 最地道。",
+              "unlockTokenIds": ["kr_dewo"],
+              "nextNodeId": "counter_bag"
+            },
+            {
+              "id": "heat_no",
+              "gesture": "❄️🙅",
+              "text": "괜찮아요",
+              "reading": "gwaen-chan-a-yo",
+              "reading_guide": "괜[gwaen]찮[chan]아[a]요[yo]",
+              "gloss": "没关系",
+              "insight": "变音规律：찮 里的 ㅎ 遇元音 아 时脱落，所以连读成 gwaen-chan-a-yo，婉拒万能词。",
+              "unlockTokenIds": ["kr_dewo"],
+              "nextNodeId": "counter_bag"
+            }
+          ]
+        },
+        {
+          "id": "counter_bag",
+          "stage": 4,
+          "stageIcon": "🛍️",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "봉투 필요하세요?",
+          "scene_note": "扫码完成，店员指了指柜台旁的塑料袋。",
+          "hotspots": [
+            {
+              "id": "spot_oden_2",
+              "tokenId": "kr_eomuk",
+              "x": 33,
+              "y": 58,
+              "icon": "🍢",
+              "text": "어묵",
+              "reading": "eo-muk",
+              "reading_guide": "어[eo]묵[muk]",
+              "gloss": "鱼饼",
+              "insight": "어（汉字「魚」）+ 묵（糕/冻状物），字面即“鱼肉做的糕”，韩式鱼饼串。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_bongtu",
+              "text": "봉투",
+              "reading": "bong-tu",
+              "reading_guide": "봉[bong]투[tu]",
+              "icon": "🛍️",
+              "gloss": "袋子",
+              "insight": "汉字词「封套」：봉(ㅂ+ㅗ+ㅇ)+투(ㅌ+ㅜ)，在韩国便利店专指购物袋。",
+              "fog": true
+            },
+            {
+              "id": "kr_pilyo",
+              "text": "필요하세요?",
+              "reading": "pil-yo-ha-se-yo",
+              "reading_guide": "필[pil]요[yo]하[ha]세[se]요[yo]?",
+              "icon": "❓",
+              "gloss": "需要吗？",
+              "insight": "汉字词「必要（필요）」+ 敬语「하세요?」，读音 pil-yo 和中文“必要”几乎一样。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "bag_yes",
+              "gesture": "🛍️👌",
+              "text": "네, 하나 주세요",
+              "reading": "ne, ha-na ju-se-yo",
+              "reading_guide": "네[ne], 하[ha]나[na] 주[ju]세[se]요[yo]",
+              "gloss": "好的，请给我一个",
+              "insight": "하나（一个）+ 주세요（请给我），「数量 + 주세요」是韩国购物点单万能公式。",
+              "unlockTokenIds": ["kr_bongtu", "kr_pilyo"],
+              "nextNodeId": "counter_done"
+            },
+            {
+              "id": "bag_no",
+              "gesture": "🎒🙅",
+              "text": "괜찮아요",
+              "reading": "gwaen-chan-a-yo",
+              "reading_guide": "괜[gwaen]찮[chan]아[a]요[yo]",
+              "gloss": "没关系",
+              "unlockTokenIds": ["kr_bongtu", "kr_pilyo"],
+              "nextNodeId": "counter_done"
+            }
+          ]
+        },
+        {
+          "id": "counter_done",
+          "stage": 4,
+          "stageIcon": "✨",
+          "bg_image": "/assets/bg/day1/counter.png",
+          "speaker": "🧾",
+          "speechText": "감사합니다!",
+          "scene_note": "结完账，你接过夜宵准备离开。",
+          "tokens": [
+            {
+              "id": "kr_gamsa",
+              "text": "감사합니다!",
+              "reading": "gam-sa-ham-ni-da",
+              "reading_guide": "감[gam]사[sa]합[ham]니[ni]다[da]!",
+              "icon": "🙏",
+              "gloss": "谢谢！",
+              "insight": "汉字词「感謝（감사）」+ 敬语「합니다」；变音规律：합(b) 遇鼻音 니 时同化读 ham。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "finish_day1",
+              "gesture": "✨🙌",
+              "text": "감사합니다!",
+              "reading": "gam-sa-ham-ni-da",
+              "reading_guide": "감[gam]사[sa]합[ham]니[ni]다[da]!",
+              "gloss": "谢谢！",
+              "scene_note": "你道谢后走出便利店。",
+              "insight": "汉字词「感謝（감사）」+ 敬语「합니다」；变音规律：합(b) 遇鼻音 니 时同化读 ham。",
+              "unlockTokenIds": ["kr_gamsa"],
+              "nextNodeId": "COMPLETED"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

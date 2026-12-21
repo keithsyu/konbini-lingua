@@ -1,0 +1,31 @@
+【语言学习 App 背景图 · 固定画风卡】
+用法：固定画风块原样粘贴，只改 Scene / Time & light；Color palette 整套图共用。
+
+===== 固定画风块（彩色版，不要改字）=====
+in the color illustration style of Tite Kubo's Bleach color spreads: razor-thin sharp ink outlines, clean flat cel shading with crisp shadow edges, angular graphic shapes, bold saturated anime colors, glossy warm highlights, cool cinematic framing, clean modern urban Japanese atmosphere, polished anime background art, rich environmental detail, full color, no text, no watermark, no people, no characters, no silhouettes
+
+===== 完整模板 =====
+(固定画风块)
+Scene: (场景，写空无一人的环境；禁止 person / customer / clerk / someone / silhouette)
+Color palette: (深靛蓝夜空 / 暖黄白店内灯 / 橙红点缀 —— 系列内保持同一组)
+Time & light: (时间与光线)
+Background layout: (主体偏左，右侧 40% 干净低对比留白给 UI 文字)
+
+===== 示例：深夜便利店外 =====
+in the color illustration style of Tite Kubo's Bleach color spreads: razor-thin sharp ink outlines, clean flat cel shading with crisp shadow edges, angular graphic shapes, bold saturated anime colors, glossy warm highlights, cool cinematic framing, clean modern urban Japanese atmosphere, polished anime background art, rich environmental detail, full color, no text, no watermark, no people, no characters, no silhouettes.
+Scene: an empty Japanese convenience store seen from across the street at night, glowing glass storefront, shelves and drink coolers visible through the windows, vending machines, utility poles and overhead wires, an abandoned bicycle, completely deserted street.
+Color palette: deep indigo-violet night sky, warm yellow-white fluorescent light from the store, orange-red glow from the hot snack display as the accent color.
+Time & light: late night, warm light spilling onto the dark asphalt, long soft shadows.
+Background layout: storefront on the left, 40% clean dark sky and wall area on the right kept low-contrast for UI text.
+
+===== 其他场景句（直接替换 Scene）=====
+- interior aisle: neat rows of bento boxes, onigiri and drink bottles, empty store, low angle
+- the magazine rack by the window, rain streaks on the glass, nobody inside
+- the cash register counter with hot snack case and oden pot, steam rising, empty
+- entrance with umbrella stand and wet floor mat, automatic doors open, dusk outside
+- coffee corner with self-serve machine, empty counter seats
+- quiet residential street outside a store at early morning, delivery truck parked, pale sky
+- parking lot behind the store, bicycles and a trash station, evening light
+
+===== 反例 / 禁止词 =====
+monochrome, grayscale, black and white, sketch, lineart only, people, person, character, crowd
