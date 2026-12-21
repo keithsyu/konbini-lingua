@@ -1,0 +1,1554 @@
+{
+  "day": 2,
+  "titleZh": "入境审查与海关",
+  "version": "1.0.0",
+  "collectLabel": "点检查台上的物品备齐通关材料（至少选 2 项）",
+  "collectHint": "试试点击台面上的 🧳 行李箱、📄 申报单 或 📕 护照，听发音并备齐材料",
+  "languages": {
+    "jp": {
+      "code": "jp",
+      "label": "日本語",
+      "shortLabel": "日",
+      "speechLang": "ja-JP",
+      "title": "DAY 2 · 入国審査と税関",
+      "warmup": {
+        "title": "30 秒日语微热身",
+        "subtitle": "先认 4 个本关入境审查高频假名，点卡片任意位置就能听发音",
+        "symbols": [
+          {
+            "char": "か",
+            "sound": "ka",
+            "audioId": "ka",
+            "ttsText": "か",
+            "mnemonic": "来自汉字「加」的草书，一横一撇带个小点，发清脆的 ka 音",
+            "exampleWord": "観光",
+            "exampleGloss": "观光"
+          },
+          {
+            "char": "し",
+            "sound": "shi",
+            "audioId": "shi",
+            "ttsText": "し",
+            "mnemonic": "像一根弯弯的鱼钩，发 shi 音，海关「申告」开头就是它",
+            "exampleWord": "申告",
+            "exampleGloss": "申报"
+          },
+          {
+            "char": "て",
+            "sound": "te",
+            "audioId": "te",
+            "ttsText": "て",
+            "mnemonic": "像一只向前伸出的手（手＝て），取行李的「手荷物」开头就是它",
+            "exampleWord": "手荷物",
+            "exampleGloss": "随身行李"
+          },
+          {
+            "char": "ん",
+            "sound": "n",
+            "audioId": "n",
+            "ttsText": "ん",
+            "mnemonic": "唯一不带元音的假名，鼻子轻轻哼一声 n，检查「検査」里就有它",
+            "exampleWord": "検査",
+            "exampleGloss": "检查"
+          }
+        ],
+        "quiz": {
+          "prompt": "哪个假名像一只向前伸出的手（手荷物的「て」）？",
+          "audioId": "te",
+          "audioText": "て",
+          "options": [
+            "し",
+            "て",
+            "か"
+          ],
+          "answer": "て",
+          "feedback": "答对了！「て」像伸出的手，「手」本身就读て，取行李时认准「手荷物」就对了。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "booth",
+          "stage": 1,
+          "stageIcon": "🛂",
+          "bg_image": "/assets/bg/day2/immigration_booth.jpg",
+          "speaker": "👮",
+          "speechText": "パスポートをお願いします。",
+          "scene_note": "你走到玻璃隔断的入境审查柜台前，窗外是万里晴空，官员正在核对电脑屏幕。",
+          "hotspots": [
+            {
+              "id": "spot_monitor",
+              "tokenId": "jp_d2_monitor",
+              "x": 49,
+              "y": 50,
+              "icon": "🖥️",
+              "text": "モニター",
+              "reading": "monitaa",
+              "gloss": "显示屏",
+              "insight": "直接音译英语 monitor，词尾「ー」表示拉长前一个元音。"
+            },
+            {
+              "id": "spot_line",
+              "tokenId": "jp_d2_line",
+              "x": 28,
+              "y": 90,
+              "icon": "🟨",
+              "text": "黄色い線",
+              "reading": "きいろいせん · kiiroi sen",
+              "reading_guide": "黄[き]色[いろ]い線[せん]",
+              "gloss": "黄线",
+              "insight": "「黄色い（黄色的）」+「線（线）」，排队时脚尖别越过黄线，等官员叫你再上前。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_d2_pasupoto",
+              "text": "パスポート",
+              "reading": "pasupooto",
+              "icon": "📕",
+              "gloss": "护照",
+              "fog": false
+            },
+            {
+              "id": "jp_d2_wo",
+              "text": "を",
+              "reading": "o",
+              "icon": "·",
+              "gloss": "（宾语提示）",
+              "fog": false,
+              "insight": "日语宾语助词，本身不单独翻译，读作 o，挂在名词后面，提示这个词是后面动作的对象（相当于中文“把……”）。"
+            },
+            {
+              "id": "jp_d2_onegai",
+              "text": "お願いします。",
+              "reading": "おねがいします · onegai shimasu",
+              "reading_guide": "お願[ねが]いします。",
+              "icon": "🙏",
+              "gloss": "拜托了。",
+              "insight": "「願う（请求）」的礼貌形，日语里“麻烦你了”的万能句；入境官说「パスポートをお願いします」就是请你出示护照。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "hand_passport",
+              "gesture": "📕🙌",
+              "text": "はい、どうぞ。",
+              "reading": "はい、どうぞ · hai, douzo",
+              "gloss": "好的，请。",
+              "scene_note": "你把护照从柜台下方的小台子递了过去。",
+              "insight": "「どうぞ」是递东西或请对方先行时的万能礼貌词，相当于 Here you go / 请。",
+              "unlockTokenIds": [
+                "jp_d2_onegai"
+              ],
+              "nextNodeId": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "purpose",
+          "stage": 2,
+          "stageIcon": "🗣️",
+          "bg_image": "/assets/bg/day2/immigration_booth.jpg",
+          "speaker": "👮",
+          "speechText": "目的は何ですか？",
+          "scene_note": "官员翻看你的护照，抬头看向你，继续例行提问。",
+          "hotspots": [
+            {
+              "id": "spot_counter",
+              "tokenId": "jp_d2_counter",
+              "x": 40,
+              "y": 66,
+              "icon": "🪟",
+              "text": "窓口",
+              "reading": "まどぐち · madoguchi",
+              "reading_guide": "窓[まど]口[ぐち]",
+              "gloss": "窗口",
+              "insight": "「窓（窗）」+「口（口）」，办理手续的服务窗口，入境柜台也叫「窓口」。"
+            },
+            {
+              "id": "spot_window",
+              "tokenId": "jp_d2_window",
+              "x": 14,
+              "y": 30,
+              "icon": "☀️",
+              "text": "窓",
+              "reading": "まど · mado",
+              "reading_guide": "窓[まど]",
+              "gloss": "窗户",
+              "insight": "汉字「窓」就是窗户，窗口的「窓」就是它。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_d2_mokuteki",
+              "text": "目的",
+              "reading": "もくてき · mokuteki",
+              "reading_guide": "目[もく]的[てき]",
+              "icon": "🎯",
+              "gloss": "目的",
+              "insight": "汉字与中文同形，入境官几乎必问的关键词。",
+              "fog": true
+            },
+            {
+              "id": "jp_d2_wa",
+              "text": "は",
+              "reading": "wa",
+              "icon": "·",
+              "gloss": "（主题提示）",
+              "fog": false,
+              "insight": "日语主题助词，本身不单独翻译，写作「は」但读作 wa，挂在词尾表示“说到……/至于……”，用来引出这句话要讲的主角。"
+            },
+            {
+              "id": "jp_d2_nandesuka",
+              "text": "何ですか？",
+              "reading": "なんですか · nan desu ka",
+              "reading_guide": "何[なん]ですか？",
+              "icon": "❓",
+              "gloss": "是什么？",
+              "insight": "「何（什么）」+「ですか（是……吗）」，开口问“这是什么”的万能句型。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "sightseeing",
+              "gesture": "📷😊",
+              "text": "観光です。",
+              "reading": "かんこうです · kankou desu",
+              "reading_guide": "観[かん]光[こう]です。",
+              "gloss": "是观光。",
+              "scene_note": "你笑着回答，官员在电脑上敲了几下键盘。",
+              "insight": "「観光」与中文同形，意为游览风景；句尾加上「です」就是礼貌的“是……”。",
+              "unlockTokenIds": [
+                "jp_d2_mokuteki",
+                "jp_d2_nandesuka"
+              ],
+              "nextNodeId": "finger"
+            },
+            {
+              "id": "business",
+              "gesture": "💼",
+              "text": "仕事です。",
+              "reading": "しごとです · shigoto desu",
+              "reading_guide": "仕[し]事[ごと]です。",
+              "gloss": "是工作。",
+              "scene_note": "你拿出商务邀请信的一角，官员点了点头。",
+              "insight": "「仕事」是日语的“工作”，出差入境答这一句就够了。",
+              "unlockTokenIds": [
+                "jp_d2_mokuteki",
+                "jp_d2_nandesuka"
+              ],
+              "nextNodeId": "finger"
+            }
+          ]
+        },
+        {
+          "id": "fingerprint",
+          "stage": 3,
+          "stageIcon": "👆",
+          "bg_image": "/assets/bg/day2/fingerprint_scan.jpg",
+          "speaker": "👮",
+          "speechText": "指を置いてください。",
+          "scene_note": "官员示意你把手指放到柜台上发着蓝光的扫描仪上，并面向小摄像头。",
+          "hotspots": [
+            {
+              "id": "spot_scanner",
+              "tokenId": "jp_d2_scanner",
+              "x": 28,
+              "y": 67,
+              "icon": "🟦",
+              "text": "スキャナー",
+              "reading": "sukyanaa",
+              "gloss": "扫描仪",
+              "insight": "音译英语 scanner；入境时的指纹读取机就是它。"
+            },
+            {
+              "id": "spot_camera",
+              "tokenId": "jp_d2_camera",
+              "x": 18,
+              "y": 33,
+              "icon": "📷",
+              "text": "カメラ",
+              "reading": "kamera",
+              "gloss": "相机",
+              "insight": "音译英语 camera，入境时要看着它拍一张脸部照片。"
+            },
+            {
+              "id": "spot_passport",
+              "tokenId": "jp_d2_pass2",
+              "x": 48,
+              "y": 69,
+              "icon": "📕",
+              "text": "パスポート",
+              "reading": "pasupooto",
+              "gloss": "护照",
+              "insight": "直接音译英语 passport，词尾「ー」表示拉长前一个元音。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_d2_yubi",
+              "text": "指",
+              "reading": "ゆび · yubi",
+              "reading_guide": "指[ゆび]",
+              "icon": "☝️",
+              "gloss": "手指",
+              "insight": "汉字「指」就是手指，指纹叫「指紋」，入境时会读取你的指纹。",
+              "fog": true
+            },
+            {
+              "id": "jp_d2_wo2",
+              "text": "を",
+              "reading": "o",
+              "icon": "·",
+              "gloss": "（宾语提示）",
+              "fog": false,
+              "insight": "日语宾语助词，本身不单独翻译，读作 o，挂在名词后面，提示这个词是后面动作的对象（相当于中文“把……”）。"
+            },
+            {
+              "id": "jp_d2_oite",
+              "text": "置いてください。",
+              "reading": "おいてください · oite kudasai",
+              "reading_guide": "置[お]いてください。",
+              "icon": "⬇️",
+              "gloss": "请放置。",
+              "insight": "「置く（放置）」+「てください（请……）」，与 Day 1 的「〜てください」是同一句型。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "here_ok",
+              "gesture": "☝️❓",
+              "text": "ここですか？",
+              "reading": "ここですか · koko desu ka",
+              "gloss": "是这里吗？",
+              "scene_note": "你把食指轻轻按在发光的扫描仪上，指示灯由蓝变绿。",
+              "insight": "「ここ（这里）」+「ですか（是……吗）」，不确定位置时一句话确认。",
+              "unlockTokenIds": [
+                "jp_d2_yubi",
+                "jp_d2_oite"
+              ],
+              "nextNodeId": "baggage"
+            }
+          ]
+        },
+        {
+          "id": "baggage",
+          "stage": 4,
+          "stageIcon": "🧳",
+          "bg_image": "/assets/bg/day2/baggage_claim.jpg",
+          "speaker": "🧳",
+          "speechText": "手荷物受取所",
+          "scene_note": "审查顺利通过！你顺着指示牌来到行李转盘旁，各色行李箱正在缓缓转动。",
+          "hotspots": [
+            {
+              "id": "spot_case",
+              "tokenId": "jp_d2_suitcase",
+              "x": 31,
+              "y": 70,
+              "icon": "🧳",
+              "text": "スーツケース",
+              "reading": "suutsukeesu",
+              "gloss": "行李箱",
+              "insight": "音译英语 suitcase，日常说「スーツケース」最通用。"
+            },
+            {
+              "id": "spot_cart",
+              "tokenId": "jp_d2_cart",
+              "x": 54,
+              "y": 68,
+              "icon": "🛒",
+              "text": "カート",
+              "reading": "kaato",
+              "gloss": "推车",
+              "insight": "音译英语 cart，机场的免费行李推车就叫「カート」。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_d2_tenimotsu",
+              "text": "手荷物",
+              "reading": "てにもつ · tenimotsu",
+              "reading_guide": "手[て]荷[に]物[もつ]",
+              "icon": "🧳",
+              "gloss": "随身行李",
+              "insight": "「手（手）」+「荷物（行李）」，原指能提在手里的行李；机场里托运后取回的行李也在这块区域。",
+              "fog": true
+            },
+            {
+              "id": "jp_d2_uketori",
+              "text": "受取所",
+              "reading": "うけとりじょ · uketorijo",
+              "reading_guide": "受[うけ]取[と]所[りじょ]",
+              "icon": "📥",
+              "gloss": "领取处",
+              "insight": "「受け取る（领取）」+「所（地方）」，看到它就是认领行李的地方。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "my_case",
+              "gesture": "🧳👉",
+              "text": "あれが私のスーツケースです。",
+              "reading": "あれがわたしのスーツケースです · are ga watashi no suutsukeesu desu",
+              "reading_guide": "あれが私[わたし]のスーツケースです。",
+              "gloss": "那个是我的行李箱。",
+              "scene_note": "你从转盘上取下自己的行李箱，推着走向海关。",
+              "insight": "「あれ（那个，远处）」「が（强调主语）」「私の（我的）」，认领行李时直接指着说。",
+              "unlockTokenIds": [
+                "jp_d2_tenimotsu",
+                "jp_d2_uketori"
+              ],
+              "nextNodeId": "customs"
+            }
+          ]
+        },
+        {
+          "id": "customs",
+          "stage": 5,
+          "stageIcon": "🛃",
+          "bg_image": "/assets/bg/day2/customs_gate.jpg",
+          "speaker": "🛃",
+          "speechText": "申告するものはありますか？",
+          "scene_note": "取完行李来到海关检查台，检查员指了指旁边的 X 光机和敞开的检查台。",
+          "requiredHotspotCount": 2,
+          "hotspots": [
+            {
+              "id": "d2_case",
+              "tokenId": "jp_d2_case",
+              "x": 30,
+              "y": 58,
+              "icon": "🧳",
+              "text": "スーツケース",
+              "reading": "suutsukeesu",
+              "gloss": "行李箱",
+              "insight": "音译英语 suitcase，打开给检查员看的就是它。",
+              "addToBasket": true
+            },
+            {
+              "id": "d2_form",
+              "tokenId": "jp_d2_form",
+              "x": 15,
+              "y": 68,
+              "icon": "📄",
+              "text": "申告書",
+              "reading": "しんこくしょ · shinkokusho",
+              "reading_guide": "申[しん]告[こく]書[しょ]",
+              "gloss": "申报单",
+              "insight": "「申告（申报）」+「書（文书）」，入境前要填的海关申报单。",
+              "addToBasket": true
+            },
+            {
+              "id": "d2_passport",
+              "tokenId": "jp_d2_pass3",
+              "x": 24,
+              "y": 73,
+              "icon": "📕",
+              "text": "パスポート",
+              "reading": "pasupooto",
+              "gloss": "护照",
+              "insight": "直接音译英语 passport，海关也可能要你出示。",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "jp_d2_shinkoku",
+              "text": "申告する",
+              "reading": "しんこくする · shinkoku suru",
+              "reading_guide": "申[しん]告[こく]する",
+              "icon": "📝",
+              "gloss": "申报",
+              "insight": "「申告」与中文同形，海关里就是申报要带的东西；「する」表示做这个动作。",
+              "fog": true
+            },
+            {
+              "id": "jp_d2_mono",
+              "text": "もの",
+              "reading": "mono",
+              "icon": "📦",
+              "gloss": "东西",
+              "fog": false
+            },
+            {
+              "id": "jp_d2_wa2",
+              "text": "は",
+              "reading": "wa",
+              "icon": "·",
+              "gloss": "（主题提示）",
+              "fog": false,
+              "insight": "日语主题助词，本身不单独翻译，写作「は」但读作 wa，挂在词尾表示“说到……/至于……”，用来引出这句话要讲的主角。"
+            },
+            {
+              "id": "jp_d2_arimasuka",
+              "text": "ありますか？",
+              "reading": "ありますか · arimasu ka",
+              "icon": "❓",
+              "gloss": "有吗？",
+              "insight": "「ある（有）」的礼貌形「あります」+ 疑问「か」，问“有没有……”就是这一句。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "nothing",
+              "gesture": "🙅",
+              "text": "ありません。",
+              "reading": "ありません · arimasen",
+              "gloss": "没有。",
+              "scene_note": "你摇摇头，打开行李箱让检查员看了一眼，顺利放行。",
+              "insight": "「あります（有）」的否定礼貌形是「ありません（没有）」，回答“没有”就这一句。",
+              "unlockTokenIds": [
+                "jp_d2_arimasuka"
+              ],
+              "nextNodeId": "COMPLETED"
+            },
+            {
+              "id": "souvenirs",
+              "gesture": "🎁",
+              "text": "お土産だけです。",
+              "reading": "おみやげだけです · omiyage dake desu",
+              "reading_guide": "お土産[みやげ]だけです。",
+              "gloss": "只有伴手礼。",
+              "scene_note": "你指指箱里的包装盒，检查员笑着挥手放行。",
+              "insight": "「だけ（只有）」加在名词后，表示“仅仅”。「お土産」是旅行带回送人的小礼物。",
+              "unlockTokenIds": [
+                "jp_d2_shinkoku"
+              ],
+              "nextNodeId": "COMPLETED"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "code": "en",
+      "label": "English",
+      "shortLabel": "英",
+      "speechLang": "en-US",
+      "title": "DAY 2 · Immigration & Customs",
+      "warmup": {
+        "title": "30 秒英语拼读微热身",
+        "subtitle": "不用死背音标，先听 4 个本关入境审查高频字母的自然拼读",
+        "symbols": [
+          {
+            "char": "c",
+            "sound": "科 /k/",
+            "audioId": "c",
+            "ttsText": "kuh",
+            "mnemonic": "舌根顶住上颚再爆开，海关 customs 和 camera 都靠它开头",
+            "exampleWord": "customs",
+            "exampleGloss": "海关"
+          },
+          {
+            "char": "d",
+            "sound": "的 /d/",
+            "audioId": "d",
+            "ttsText": "duh",
+            "mnemonic": "舌尖轻弹上齿龈，申报 declare 就从它开头",
+            "exampleWord": "declare",
+            "exampleGloss": "申报"
+          },
+          {
+            "char": "b",
+            "sound": "不 /b/",
+            "audioId": "b",
+            "ttsText": "buh",
+            "mnemonic": "双唇闭合再爆开，行李 baggage 和商务 business 都靠它开头",
+            "exampleWord": "baggage",
+            "exampleGloss": "行李"
+          },
+          {
+            "char": "s",
+            "sound": "斯 /s/",
+            "audioId": "s",
+            "ttsText": "s",
+            "mnemonic": "像一条弯弯的小蛇发“嘶”声，观光 sightseeing 和行李箱 suitcase 都有它",
+            "exampleWord": "suitcase",
+            "exampleGloss": "行李箱"
+          }
+        ],
+        "quiz": {
+          "prompt": "哪个字母需要“双唇闭合再爆开”，是行李 baggage 的开头？",
+          "audioId": "b",
+          "audioText": "buh",
+          "options": [
+            "d",
+            "b",
+            "s"
+          ],
+          "answer": "b",
+          "feedback": "答对了！双唇一抿就是 b，baggage（行李）和 business（商务）都是它开头。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "booth",
+          "stage": 1,
+          "stageIcon": "🛂",
+          "bg_image": "/assets/bg/day2/immigration_booth.jpg",
+          "speaker": "👮",
+          "speechText": "Passport, please.",
+          "scene_note": "你走到玻璃隔断的入境审查柜台前，窗外是万里晴空，官员正在核对电脑屏幕。",
+          "hotspots": [
+            {
+              "id": "spot_monitor",
+              "tokenId": "en_d2_monitor",
+              "x": 49,
+              "y": 50,
+              "icon": "🖥️",
+              "text": "monitor",
+              "reading": "/ˈmɑːnɪtər/",
+              "reading_guide": "MON·i·tor",
+              "gloss": "显示屏",
+              "insight": "源自拉丁语 monere（提醒/监视），官员靠它核对你的信息。"
+            },
+            {
+              "id": "spot_line",
+              "tokenId": "en_d2_line",
+              "x": 28,
+              "y": 90,
+              "icon": "🟨",
+              "text": "yellow line",
+              "reading": "/ˈjeloʊ laɪn/",
+              "reading_guide": "YEL·low LINE",
+              "gloss": "黄线",
+              "insight": "yellow（黄色）+ line（线），排队时脚尖不要越过黄线，等官员叫 Next 再上前。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_d2_passport",
+              "text": "Passport,",
+              "reading": "/ˈpæspɔːrt/",
+              "reading_guide": "PASS·port",
+              "icon": "📕",
+              "gloss": "护照，",
+              "fog": false
+            },
+            {
+              "id": "en_d2_please",
+              "text": "please.",
+              "reading": "/pliːz/",
+              "reading_guide": "PLEASE",
+              "icon": "🙏",
+              "gloss": "请。",
+              "insight": "please 是办事窗口最常听到的礼貌词，加在名词后就变成“请给我……”的客气请求。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "hand_passport",
+              "gesture": "📕🙌",
+              "text": "Here you go.",
+              "reading": "/hɪr ju ɡoʊ/",
+              "reading_guide": "HERE you GO.",
+              "gloss": "给你。",
+              "scene_note": "你把护照从柜台下方的小台子递了过去。",
+              "insight": "Here（这里）+ you go（你拿去），递东西时的万能句，口语里非常自然。",
+              "unlockTokenIds": [
+                "en_d2_please"
+              ],
+              "nextNodeId": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "purpose",
+          "stage": 2,
+          "stageIcon": "🗣️",
+          "bg_image": "/assets/bg/day2/immigration_booth.jpg",
+          "speaker": "👮",
+          "speechText": "What's the purpose of your visit?",
+          "scene_note": "官员翻看你的护照，抬头看向你，继续例行提问。",
+          "hotspots": [
+            {
+              "id": "spot_counter",
+              "tokenId": "en_d2_counter",
+              "x": 40,
+              "y": 66,
+              "icon": "🪟",
+              "text": "counter",
+              "reading": "/ˈkaʊntər/",
+              "reading_guide": "COUN·ter",
+              "gloss": "柜台",
+              "insight": "count（数）+ -er = 过去数钱的台子，如今泛指服务柜台。"
+            },
+            {
+              "id": "spot_window",
+              "tokenId": "en_d2_window",
+              "x": 14,
+              "y": 30,
+              "icon": "☀️",
+              "text": "window",
+              "reading": "/ˈwɪndoʊ/",
+              "reading_guide": "WIN·dow",
+              "gloss": "窗户",
+              "insight": "古英语里 wind（风）+ eye（眼）= 风的眼睛，也就是窗户。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_d2_whats",
+              "text": "What's",
+              "reading": "/wʌts/",
+              "reading_guide": "WHAT'S",
+              "icon": "❓",
+              "gloss": "……是什么",
+              "fog": false
+            },
+            {
+              "id": "en_d2_purpose",
+              "text": "the purpose",
+              "reading": "/ðə ˈpɜːrpəs/",
+              "reading_guide": "the PUR·pose",
+              "icon": "🎯",
+              "gloss": "目的",
+              "insight": "pur-（向前）+ pose（放置）= 事先摆在前面的打算，也就是目的。",
+              "fog": true
+            },
+            {
+              "id": "en_d2_visit",
+              "text": "of your visit?",
+              "reading": "/əv jʊr ˈvɪzɪt/",
+              "reading_guide": "of your VIS·it",
+              "icon": "✈️",
+              "gloss": "你此次访问的？",
+              "insight": "visit 既是动词“拜访”也是名词“访问”；of 表示“的”。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "sightseeing",
+              "gesture": "📷😊",
+              "text": "Sightseeing.",
+              "reading": "/ˈsaɪtsiːɪŋ/",
+              "reading_guide": "SIGHT·see·ing.",
+              "gloss": "观光。",
+              "scene_note": "你笑着回答，官员在电脑上敲了几下键盘。",
+              "insight": "sight（景色）+ see（看）+ -ing = 看景点，是旅行目的最简答案。",
+              "unlockTokenIds": [
+                "en_d2_purpose",
+                "en_d2_visit"
+              ],
+              "nextNodeId": "fingerprint"
+            },
+            {
+              "id": "business",
+              "gesture": "💼",
+              "text": "Business.",
+              "reading": "/ˈbɪznəs/",
+              "reading_guide": "BIZ·ness.",
+              "gloss": "商务。",
+              "scene_note": "你拿出商务邀请信的一角，官员点了点头。",
+              "insight": "business（商务）是出差入境最简短的回答，发音只有两个音节。",
+              "unlockTokenIds": [
+                "en_d2_purpose",
+                "en_d2_visit"
+              ],
+              "nextNodeId": "fingerprint"
+            }
+          ]
+        },
+        {
+          "id": "fingerprint",
+          "stage": 3,
+          "stageIcon": "👆",
+          "bg_image": "/assets/bg/day2/fingerprint_scan.jpg",
+          "speaker": "👮",
+          "speechText": "Place your fingers here, please.",
+          "scene_note": "官员示意你把手指放到柜台上发着蓝光的扫描仪上，并面向小摄像头。",
+          "hotspots": [
+            {
+              "id": "spot_scanner",
+              "tokenId": "en_d2_scanner",
+              "x": 28,
+              "y": 67,
+              "icon": "🟦",
+              "text": "scanner",
+              "reading": "/ˈskænər/",
+              "reading_guide": "SCAN·ner",
+              "gloss": "扫描仪",
+              "insight": "scan（扫描）+ -er（做动作的东西）= 扫描仪。"
+            },
+            {
+              "id": "spot_camera",
+              "tokenId": "en_d2_camera",
+              "x": 18,
+              "y": 33,
+              "icon": "📷",
+              "text": "camera",
+              "reading": "/ˈkæmərə/",
+              "reading_guide": "CAM·er·a",
+              "gloss": "相机",
+              "insight": "入境时要看着小摄像头拍一张脸部照片。"
+            },
+            {
+              "id": "spot_passport",
+              "tokenId": "en_d2_pass2",
+              "x": 48,
+              "y": 69,
+              "icon": "📕",
+              "text": "passport",
+              "reading": "/ˈpæspɔːrt/",
+              "reading_guide": "PASS·port",
+              "gloss": "护照",
+              "insight": "pass（通过）+ port（港口）→ 让你通过口岸的证件。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_d2_place",
+              "text": "Place",
+              "reading": "/pleɪs/",
+              "reading_guide": "PLACE",
+              "icon": "⬇️",
+              "gloss": "放置",
+              "insight": "place 作动词是“放置”，作名词是“地方”，入境时听到就要把手指放上去。",
+              "fog": true
+            },
+            {
+              "id": "en_d2_fingers",
+              "text": "your fingers",
+              "reading": "/jʊr ˈfɪŋɡərz/",
+              "reading_guide": "your FIN·gers",
+              "icon": "☝️",
+              "gloss": "你的手指",
+              "insight": "finger 是手指，加 -s 表示复数；入境要按好几根手指。",
+              "fog": true
+            },
+            {
+              "id": "en_d2_here",
+              "text": "here,",
+              "reading": "/hɪr/",
+              "icon": "📍",
+              "gloss": "这里，",
+              "fog": false
+            },
+            {
+              "id": "en_d2_please2",
+              "text": "please.",
+              "reading": "/pliːz/",
+              "icon": "🙏",
+              "gloss": "请。",
+              "fog": false
+            }
+          ],
+          "choices": [
+            {
+              "id": "like_this",
+              "gesture": "☝️❓",
+              "text": "Like this?",
+              "reading": "/laɪk ðɪs/",
+              "reading_guide": "LIKE THIS?",
+              "gloss": "像这样吗？",
+              "scene_note": "你把食指轻轻按在发光的扫描仪上，指示灯由蓝变绿。",
+              "insight": "Like（像）+ this（这个）= 像这样？确认动作对不对的口语万能句。",
+              "unlockTokenIds": [
+                "en_d2_place",
+                "en_d2_fingers"
+              ],
+              "nextNodeId": "baggage"
+            }
+          ]
+        },
+        {
+          "id": "baggage",
+          "stage": 4,
+          "stageIcon": "🧳",
+          "bg_image": "/assets/bg/day2/baggage_claim.jpg",
+          "speaker": "🧳",
+          "speechText": "Baggage Claim",
+          "scene_note": "审查顺利通过！你顺着指示牌来到行李转盘旁，各色行李箱正在缓缓转动。",
+          "hotspots": [
+            {
+              "id": "spot_case",
+              "tokenId": "en_d2_suitcase",
+              "x": 31,
+              "y": 70,
+              "icon": "🧳",
+              "text": "suitcase",
+              "reading": "/ˈsuːtkeɪs/",
+              "reading_guide": "SUIT·case",
+              "gloss": "行李箱",
+              "insight": "suit（一套衣服）+ case（箱子）= 装一套衣服的箱子。"
+            },
+            {
+              "id": "spot_cart",
+              "tokenId": "en_d2_cart",
+              "x": 54,
+              "y": 68,
+              "icon": "🛒",
+              "text": "luggage cart",
+              "reading": "/ˈlʌɡɪdʒ kɑːrt/",
+              "reading_guide": "LUG·gage CART",
+              "gloss": "行李推车",
+              "insight": "luggage（行李）+ cart（推车），机场的免费推车就叫 luggage cart。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_d2_baggage",
+              "text": "Baggage",
+              "reading": "/ˈbæɡɪdʒ/",
+              "reading_guide": "BAG·gage",
+              "icon": "🧳",
+              "gloss": "行李",
+              "insight": "baggage 和 luggage 都是“行李”，是不可数名词，不加 s。",
+              "fog": true
+            },
+            {
+              "id": "en_d2_claim",
+              "text": "Claim",
+              "reading": "/kleɪm/",
+              "reading_guide": "CLAIM",
+              "icon": "📥",
+              "gloss": "认领",
+              "insight": "claim 的意思是“认领、主张是自己的”，看到 Baggage Claim 就是认领行李的地方。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "my_case",
+              "gesture": "🧳👉",
+              "text": "That's my suitcase.",
+              "reading": "/ðæts maɪ ˈsuːtkeɪs/",
+              "reading_guide": "THAT'S my SUIT·case.",
+              "gloss": "那是我的行李箱。",
+              "scene_note": "你从转盘上取下自己的行李箱，推着走向海关。",
+              "insight": "That's（那是）+ my（我的）+ suitcase（行李箱），认领行李时直接指着说。",
+              "unlockTokenIds": [
+                "en_d2_baggage",
+                "en_d2_claim"
+              ],
+              "nextNodeId": "customs"
+            }
+          ]
+        },
+        {
+          "id": "customs",
+          "stage": 5,
+          "stageIcon": "🛃",
+          "bg_image": "/assets/bg/day2/customs_gate.jpg",
+          "speaker": "🛃",
+          "speechText": "Do you have anything to declare?",
+          "scene_note": "取完行李来到海关检查台，检查员指了指旁边的 X 光机和敞开的检查台。",
+          "requiredHotspotCount": 2,
+          "hotspots": [
+            {
+              "id": "d2_case",
+              "tokenId": "en_d2_case",
+              "x": 30,
+              "y": 58,
+              "icon": "🧳",
+              "text": "suitcase",
+              "reading": "/ˈsuːtkeɪs/",
+              "reading_guide": "SUIT·case",
+              "gloss": "行李箱",
+              "insight": "打开给检查员看的就是它。",
+              "addToBasket": true
+            },
+            {
+              "id": "d2_form",
+              "tokenId": "en_d2_form",
+              "x": 15,
+              "y": 68,
+              "icon": "📄",
+              "text": "declaration form",
+              "reading": "/ˌdekləˈreɪʃn fɔːrm/",
+              "reading_guide": "DEC·la·RA·tion FORM",
+              "gloss": "申报单",
+              "insight": "declare（申报）→ declaration（申报），再加 form（表格）= 海关申报单。",
+              "addToBasket": true
+            },
+            {
+              "id": "d2_passport",
+              "tokenId": "en_d2_pass3",
+              "x": 24,
+              "y": 73,
+              "icon": "📕",
+              "text": "passport",
+              "reading": "/ˈpæspɔːrt/",
+              "reading_guide": "PASS·port",
+              "gloss": "护照",
+              "insight": "海关也可能要你出示护照。",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "en_d2_doyouhave",
+              "text": "Do you have",
+              "reading": "/du ju hæv/",
+              "reading_guide": "do you HAVE",
+              "icon": "❓",
+              "gloss": "你有……吗",
+              "fog": false
+            },
+            {
+              "id": "en_d2_anything",
+              "text": "anything",
+              "reading": "/ˈeniθɪŋ/",
+              "reading_guide": "AN·y·thing",
+              "icon": "📦",
+              "gloss": "任何东西",
+              "insight": "any（任何）+ thing（东西），疑问句里问“有没有任何……”。",
+              "fog": true
+            },
+            {
+              "id": "en_d2_declare",
+              "text": "to declare?",
+              "reading": "/tə dɪˈkler/",
+              "reading_guide": "to de·CLARE",
+              "icon": "📝",
+              "gloss": "要申报的？",
+              "insight": "de-（完全）+ clare（清楚）= 说清楚，也就是申报；机场红色通道写 Goods to declare。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "nothing",
+              "gesture": "🙅",
+              "text": "Nothing to declare.",
+              "reading": "/ˈnʌθɪŋ tə dɪˈkler/",
+              "reading_guide": "NOTH·ing to de·CLARE.",
+              "gloss": "没有要申报的。",
+              "scene_note": "你摇摇头，打开行李箱让检查员看了一眼，顺利放行。",
+              "insight": "Nothing（没有任何东西）+ to declare，直接回应海关提问；绿色通道的牌子就写 Nothing to declare。",
+              "unlockTokenIds": [
+                "en_d2_declare"
+              ],
+              "nextNodeId": "COMPLETED"
+            },
+            {
+              "id": "souvenirs",
+              "gesture": "🎁",
+              "text": "Just souvenirs.",
+              "reading": "/dʒʌst ˈsuːvənɪrz/",
+              "reading_guide": "just SOU·ve·NIRS.",
+              "gloss": "只有纪念品。",
+              "scene_note": "你指指箱里的包装盒，检查员笑着挥手放行。",
+              "insight": "Just（只有）+ souvenirs（纪念品），souvenir 源自法语“记住”，旅行带回的小东西。",
+              "unlockTokenIds": [
+                "en_d2_anything"
+              ],
+              "nextNodeId": "COMPLETED"
+            }
+          ]
+        }
+      ]
+    },
+    "kr": {
+      "code": "kr",
+      "label": "한국어",
+      "shortLabel": "韩",
+      "speechLang": "ko-KR",
+      "title": "DAY 2 · 입국 심사와 세관",
+      "warmup": {
+        "title": "30 秒韩语方块字微热身",
+        "subtitle": "记住 4 个入境审查高频韩语辅音，点卡片任意位置就能听发音",
+        "symbols": [
+          {
+            "char": "ㅅ",
+            "sound": "s",
+            "audioId": "s",
+            "ttsText": "사",
+            "mnemonic": "像一个人字形的屋顶（Shed），发轻柔的 s 音，海关「신고」开头就是它",
+            "exampleWord": "신고",
+            "exampleGloss": "申报"
+          },
+          {
+            "char": "ㅁ",
+            "sound": "m",
+            "audioId": "m",
+            "ttsText": "마",
+            "mnemonic": "像一张方方的嘴（Mouth），双唇闭合发 m 音",
+            "exampleWord": "목적",
+            "exampleGloss": "目的"
+          },
+          {
+            "char": "ㅊ",
+            "sound": "ch",
+            "audioId": "ch",
+            "ttsText": "차",
+            "mnemonic": "像 ㅈ 头上多戴一顶帽子，发送气的 ch 音",
+            "exampleWord": "출장",
+            "exampleGloss": "出差"
+          },
+          {
+            "char": "ㅎ",
+            "sound": "h",
+            "audioId": "h",
+            "ttsText": "하",
+            "mnemonic": "像一个戴着帽子的圆脸小人（Hat），轻轻哈气发 h 音",
+            "exampleWord": "수하물",
+            "exampleGloss": "行李"
+          }
+        ],
+        "quiz": {
+          "prompt": "哪个韩语符号像 ㅈ 头上多戴一顶帽子，发送气的 ch 音（如出差 출장）？",
+          "audioId": "ch",
+          "audioText": "차",
+          "options": [
+            "ㅅ",
+            "ㅊ",
+            "ㅁ"
+          ],
+          "answer": "ㅊ",
+          "feedback": "太棒了！ㅊ 是 ㅈ 加一顶帽子，记住它发送气的 ch，马上就能认出 출장（出差）。"
+        }
+      },
+      "nodes": [
+        {
+          "id": "booth",
+          "stage": 1,
+          "stageIcon": "🛂",
+          "bg_image": "/assets/bg/day2/immigration_booth.jpg",
+          "speaker": "👮",
+          "speechText": "여권 부탁드립니다.",
+          "scene_note": "你走到玻璃隔断的入境审查柜台前，窗外是万里晴空，官员正在核对电脑屏幕。",
+          "hotspots": [
+            {
+              "id": "spot_monitor",
+              "tokenId": "kr_d2_monitor",
+              "x": 49,
+              "y": 50,
+              "icon": "🖥️",
+              "text": "모니터",
+              "reading": "mo-ni-teo",
+              "reading_guide": "모[mo]니[ni]터[teo]",
+              "gloss": "显示屏",
+              "insight": "音译英语 monitor，官员靠它核对你的信息。"
+            },
+            {
+              "id": "spot_line",
+              "tokenId": "kr_d2_line",
+              "x": 28,
+              "y": 90,
+              "icon": "🟨",
+              "text": "노란 선",
+              "reading": "no-ran seon",
+              "reading_guide": "노[no]란[ran] 선[seon]",
+              "gloss": "黄线",
+              "insight": "「노란（黄色的）」+「선（线）」，排队时脚尖别越过黄线。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_d2_yeogwon",
+              "text": "여권",
+              "reading": "yeo-gwon",
+              "reading_guide": "여[yeo]권[gwon]",
+              "icon": "📕",
+              "gloss": "护照",
+              "fog": false
+            },
+            {
+              "id": "kr_d2_butak",
+              "text": "부탁드립니다.",
+              "reading": "bu-tak-deu-rim-ni-da",
+              "reading_guide": "부[bu]탁[tak]드[deu]립[rim]니[ni]다[da].",
+              "icon": "🙏",
+              "gloss": "拜托了。",
+              "insight": "「부탁（拜托）」+「드립니다（呈上、做）」是高级敬语，窗口办事时常听到。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "hand_passport",
+              "gesture": "📕🙌",
+              "text": "여기 있어요.",
+              "reading": "yeo-gi i-sseo-yo",
+              "reading_guide": "여[yeo]기[gi] 있[i]어[sseo]요[yo].",
+              "gloss": "在这里。",
+              "scene_note": "你把护照从柜台下方的小台子递了过去。",
+              "insight": "「여기（这里）」+「있어요（有）」，递东西时的万能说法，相当于 Here you go。",
+              "unlockTokenIds": [
+                "kr_d2_butak"
+              ],
+              "nextNodeId": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "purpose",
+          "stage": 2,
+          "stageIcon": "🗣️",
+          "bg_image": "/assets/bg/day2/immigration_booth.jpg",
+          "speaker": "👮",
+          "speechText": "방문 목적이 무엇입니까?",
+          "scene_note": "官员翻看你的护照，抬头看向你，继续例行提问。",
+          "hotspots": [
+            {
+              "id": "spot_counter",
+              "tokenId": "kr_d2_counter",
+              "x": 40,
+              "y": 66,
+              "icon": "🪟",
+              "text": "창구",
+              "reading": "chang-gu",
+              "reading_guide": "창[chang]구[gu]",
+              "gloss": "窗口",
+              "insight": "汉字词「窓口」，办理手续的服务窗口。"
+            },
+            {
+              "id": "spot_window",
+              "tokenId": "kr_d2_window",
+              "x": 14,
+              "y": 30,
+              "icon": "☀️",
+              "text": "창문",
+              "reading": "chang-mun",
+              "reading_guide": "창[chang]문[mun]",
+              "gloss": "窗户",
+              "insight": "汉字词「窓門」，和窗口的「창」是同一个字。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_d2_bangmun",
+              "text": "방문",
+              "reading": "bang-mun",
+              "reading_guide": "방[bang]문[mun]",
+              "icon": "✈️",
+              "gloss": "访问",
+              "insight": "汉字词「訪問」，入境官问的是你这次“访问”的原因。",
+              "fog": true
+            },
+            {
+              "id": "kr_d2_mokjeogi",
+              "text": "목적이",
+              "reading": "mok-jeo-gi",
+              "reading_guide": "목[mok]적[jeo]이[gi]",
+              "icon": "🎯",
+              "gloss": "目的（主语）",
+              "insight": "汉字词「目的」，后面的「이」是主格助词，连读成 mok-jeo-gi。",
+              "fog": true
+            },
+            {
+              "id": "kr_d2_mueot",
+              "text": "무엇입니까?",
+              "reading": "mu-eo-sim-ni-kka",
+              "reading_guide": "무[mu]엇[eo]입[sim]니[ni]까[kka]?",
+              "icon": "❓",
+              "gloss": "是什么？",
+              "insight": "「무엇（什么）」+「입니까（是……吗）」，엇 遇到 입 连读成 sim，是韩语最常见的连音规律。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "sightseeing",
+              "gesture": "📷😊",
+              "text": "관광하러 왔어요.",
+              "reading": "gwan-gwang-ha-reo wa-sseo-yo",
+              "reading_guide": "관[gwan]광[gwang]하[ha]러[reo] 왔[wa]어[sseo]요[yo].",
+              "gloss": "来观光了。",
+              "scene_note": "你笑着回答，官员在电脑上敲了几下键盘。",
+              "insight": "「-하러（为了做……）」+「왔어요（来了）」，说明来意的万能结构。",
+              "unlockTokenIds": [
+                "kr_d2_mokjeogi",
+                "kr_d2_mueot"
+              ],
+              "nextNodeId": "fingerprint"
+            },
+            {
+              "id": "business",
+              "gesture": "💼",
+              "text": "출장 왔어요.",
+              "reading": "chul-jang wa-sseo-yo",
+              "reading_guide": "출[chul]장[jang] 왔[wa]어[sseo]요[yo].",
+              "gloss": "来出差了。",
+              "scene_note": "你拿出商务邀请信的一角，官员点了点头。",
+              "insight": "「출장（出差）」是汉字词「出張」，后面接「왔어요（来了）」就是“为出差而来”。",
+              "unlockTokenIds": [
+                "kr_d2_mokjeogi",
+                "kr_d2_mueot"
+              ],
+              "nextNodeId": "fingerprint"
+            }
+          ]
+        },
+        {
+          "id": "fingerprint",
+          "stage": 3,
+          "stageIcon": "👆",
+          "bg_image": "/assets/bg/day2/fingerprint_scan.jpg",
+          "speaker": "👮",
+          "speechText": "손가락을 올려 주세요.",
+          "scene_note": "官员示意你把手指放到柜台上发着蓝光的扫描仪上，并面向小摄像头。",
+          "hotspots": [
+            {
+              "id": "spot_scanner",
+              "tokenId": "kr_d2_scanner",
+              "x": 28,
+              "y": 67,
+              "icon": "🟦",
+              "text": "스캐너",
+              "reading": "seu-kae-neo",
+              "reading_guide": "스[seu]캐[kae]너[neo]",
+              "gloss": "扫描仪",
+              "insight": "音译英语 scanner，入境时的指纹读取机就是它。"
+            },
+            {
+              "id": "spot_camera",
+              "tokenId": "kr_d2_camera",
+              "x": 18,
+              "y": 33,
+              "icon": "📷",
+              "text": "카메라",
+              "reading": "ka-me-ra",
+              "reading_guide": "카[ka]메[me]라[ra]",
+              "gloss": "相机",
+              "insight": "音译英语 camera，入境时要看着它拍一张脸部照片。"
+            },
+            {
+              "id": "spot_passport",
+              "tokenId": "kr_d2_pass2",
+              "x": 48,
+              "y": 69,
+              "icon": "📕",
+              "text": "여권",
+              "reading": "yeo-gwon",
+              "reading_guide": "여[yeo]권[gwon]",
+              "gloss": "护照",
+              "insight": "汉字词「旅券」，入境时手边一直要备着它。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_d2_songarak",
+              "text": "손가락을",
+              "reading": "son-ga-ra-geul",
+              "reading_guide": "손[son]가[ga]락[ra]을[geul]",
+              "icon": "☝️",
+              "gloss": "手指（宾语）",
+              "insight": "「손（手）」+「가락（指头）」= 手指，락 遇到 을 连读成 ra-geul。",
+              "fog": true
+            },
+            {
+              "id": "kr_d2_ollyeo",
+              "text": "올려 주세요.",
+              "reading": "ol-lyeo ju-se-yo",
+              "reading_guide": "올[ol]려[lyeo] 주[ju]세[se]요[yo].",
+              "icon": "⬇️",
+              "gloss": "请放上去。",
+              "insight": "「올리다（放上去）」+「주세요（请给我……）」，与 Day 1 的「주세요」同一礼貌句型。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "here_ok",
+              "gesture": "☝️❓",
+              "text": "여기에요?",
+              "reading": "yeo-gi-e-yo",
+              "reading_guide": "여[yeo]기[gi]에[e]요[yo]?",
+              "gloss": "是这里吗？",
+              "scene_note": "你把食指轻轻按在发光的扫描仪上，指示灯由蓝变绿。",
+              "insight": "「여기（这里）」+「에요?（是……吗）」，不确定位置时用升调确认。",
+              "unlockTokenIds": [
+                "kr_d2_songarak",
+                "kr_d2_ollyeo"
+              ],
+              "nextNodeId": "baggage"
+            }
+          ]
+        },
+        {
+          "id": "baggage",
+          "stage": 4,
+          "stageIcon": "🧳",
+          "bg_image": "/assets/bg/day2/baggage_claim.jpg",
+          "speaker": "🧳",
+          "speechText": "수하물 수취대",
+          "scene_note": "审查顺利通过！你顺着指示牌来到行李转盘旁，各色行李箱正在缓缓转动。",
+          "hotspots": [
+            {
+              "id": "spot_case",
+              "tokenId": "kr_d2_carrier",
+              "x": 31,
+              "y": 70,
+              "icon": "🧳",
+              "text": "캐리어",
+              "reading": "kae-ri-eo",
+              "reading_guide": "캐[kae]리[ri]어[eo]",
+              "gloss": "行李箱",
+              "insight": "音译英语 carrier，韩国人日常把行李箱叫「캐리어」。"
+            },
+            {
+              "id": "spot_cart",
+              "tokenId": "kr_d2_cart",
+              "x": 54,
+              "y": 68,
+              "icon": "🛒",
+              "text": "카트",
+              "reading": "ka-teu",
+              "reading_guide": "카[ka]트[teu]",
+              "gloss": "推车",
+              "insight": "音译英语 cart，机场的免费行李推车就叫「카트」。"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_d2_suhamul",
+              "text": "수하물",
+              "reading": "su-ha-mul",
+              "reading_guide": "수[su]하[ha]물[mul]",
+              "icon": "🧳",
+              "gloss": "行李",
+              "insight": "汉字词「手荷物」，和日语的「手荷物」是同一个词，机场指示牌通用。",
+              "fog": true
+            },
+            {
+              "id": "kr_d2_suchwidae",
+              "text": "수취대",
+              "reading": "su-chwi-dae",
+              "reading_guide": "수[su]취[chwi]대[dae]",
+              "icon": "📥",
+              "gloss": "领取处",
+              "insight": "汉字词「受取臺」，看到它就是认领行李的转盘区。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "my_case",
+              "gesture": "🧳👉",
+              "text": "저게 제 캐리어예요.",
+              "reading": "jeo-ge je kae-ri-eo-ye-yo",
+              "reading_guide": "저[jeo]게[ge] 제[je] 캐[kae]리[ri]어[eo]예[ye]요[yo].",
+              "gloss": "那是我的行李箱。",
+              "scene_note": "你从转盘上取下自己的行李箱，推着走向海关。",
+              "insight": "「저게（那个是）」+「제（我的）」+「캐리어（行李箱）」，认领行李时直接指着说。",
+              "unlockTokenIds": [
+                "kr_d2_suhamul",
+                "kr_d2_suchwidae"
+              ],
+              "nextNodeId": "customs"
+            }
+          ]
+        },
+        {
+          "id": "customs",
+          "stage": 5,
+          "stageIcon": "🛃",
+          "bg_image": "/assets/bg/day2/customs_gate.jpg",
+          "speaker": "🛃",
+          "speechText": "신고할 물건이 있습니까?",
+          "scene_note": "取完行李来到海关检查台，检查员指了指旁边的 X 光机和敞开的检查台。",
+          "requiredHotspotCount": 2,
+          "hotspots": [
+            {
+              "id": "d2_case",
+              "tokenId": "kr_d2_case",
+              "x": 30,
+              "y": 58,
+              "icon": "🧳",
+              "text": "캐리어",
+              "reading": "kae-ri-eo",
+              "reading_guide": "캐[kae]리[ri]어[eo]",
+              "gloss": "行李箱",
+              "insight": "打开给检查员看的就是它。",
+              "addToBasket": true
+            },
+            {
+              "id": "d2_form",
+              "tokenId": "kr_d2_form",
+              "x": 15,
+              "y": 68,
+              "icon": "📄",
+              "text": "신고서",
+              "reading": "sin-go-seo",
+              "reading_guide": "신[sin]고[go]서[seo]",
+              "gloss": "申报单",
+              "insight": "汉字词「申告書」，入境前要填的海关申报单。",
+              "addToBasket": true
+            },
+            {
+              "id": "d2_passport",
+              "tokenId": "kr_d2_pass3",
+              "x": 24,
+              "y": 73,
+              "icon": "📕",
+              "text": "여권",
+              "reading": "yeo-gwon",
+              "reading_guide": "여[yeo]권[gwon]",
+              "gloss": "护照",
+              "insight": "海关也可能要你出示。",
+              "addToBasket": true
+            }
+          ],
+          "tokens": [
+            {
+              "id": "kr_d2_singohal",
+              "text": "신고할",
+              "reading": "sin-go-hal",
+              "reading_guide": "신[sin]고[go]할[hal]",
+              "icon": "📝",
+              "gloss": "要申报的",
+              "insight": "汉字词「申告」+「-할（要做的）」，修饰后面的“物品”。",
+              "fog": true
+            },
+            {
+              "id": "kr_d2_mulgeoni",
+              "text": "물건이",
+              "reading": "mul-geo-ni",
+              "reading_guide": "물[mul]건[geo]이[ni]",
+              "icon": "📦",
+              "gloss": "东西（主语）",
+              "fog": false
+            },
+            {
+              "id": "kr_d2_itseumnikka",
+              "text": "있습니까?",
+              "reading": "it-sseum-ni-kka",
+              "reading_guide": "있[it]습[sseum]니[ni]까[kka]?",
+              "icon": "❓",
+              "gloss": "有吗？",
+              "insight": "「있다（有）」的格式体疑问形，습 遇到 니 同化读 sseum，与 알겠습니다 同理。",
+              "fog": true
+            }
+          ],
+          "choices": [
+            {
+              "id": "nothing",
+              "gesture": "🙅",
+              "text": "없습니다.",
+              "reading": "eop-sseum-ni-da",
+              "reading_guide": "없[eop]습[sseum]니[ni]다[da].",
+              "gloss": "没有。",
+              "scene_note": "你摇摇头，打开行李箱让检查员看了一眼，顺利放行。",
+              "insight": "「없다（没有）」是「있다（有）」的反义词，格式体回答“没有”就是「없습니다」。",
+              "unlockTokenIds": [
+                "kr_d2_itseumnikka"
+              ],
+              "nextNodeId": "COMPLETED"
+            },
+            {
+              "id": "souvenirs",
+              "gesture": "🎁",
+              "text": "기념품만 있어요.",
+              "reading": "gi-nyeom-pum-man i-sseo-yo",
+              "reading_guide": "기[gi]념[nyeom]품[pum]만[man] 있[i]어[sseo]요[yo].",
+              "gloss": "只有纪念品。",
+              "scene_note": "你指指箱里的包装盒，检查员笑着挥手放行。",
+              "insight": "「만（只有）」加在名词后表示“仅仅”，「기념품」是汉字词「紀念品」。",
+              "unlockTokenIds": [
+                "kr_d2_singohal"
+              ],
+              "nextNodeId": "COMPLETED"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

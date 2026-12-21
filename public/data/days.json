@@ -12,7 +12,7 @@
       "titleZh": "入境审查与海关",
       "icon": "🛂",
       "subtitle": "入境官连问 · 指纹拍照 · 取行李与申报",
-      "available": false
+      "available": true
     },
     {
       "day": 3,

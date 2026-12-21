@@ -486,9 +486,11 @@ export default function App() {
     speakText(item.labelByLang[lang], langPack.speechLang, 0.88);
   };
 
-  // 朗读整句台词
+  // 朗读整句台词（同时退回整句意思视图）
   const handleSpeakLine = () => {
     if (!langPack || !currentNode) return;
+    setActiveToken(null);
+    setActiveHotspotId(null);
     if (speakFallbackTimerRef.current !== null) {
       window.clearTimeout(speakFallbackTimerRef.current);
     }
@@ -703,7 +705,22 @@ export default function App() {
     totalFogCount > 0 ? Math.min(100, Math.round((unlockedCount / totalFogCount) * 100)) : 0;
 
   const sceneHotspots = !cleanView && !isCompleted && !showWarmup ? currentNode.hotspots ?? [] : [];
-  const activeSceneNote = activeToken?.scene_note?.trim() || currentNode.scene_note?.trim() || '';
+  const activeSceneNote = currentNode.scene_note?.trim() || '';
+  const hasUnrevealedSentenceFog = currentNode.tokens.some(
+    (t) => t.fog && !vocabMap[t.id]
+  );
+  const fullSentenceGloss = currentNode.tokens
+    .map((t) => {
+      const g = resolveGloss(t).trim();
+      if (!g) return '';
+      if (/^[（(].*[）)]$/.test(g)) return '';
+      if (t.fog && !vocabMap[t.id]) return ' ___ ';
+      return g.replace(/[（(](主语|宾语)[）)]/g, '');
+    })
+    .filter(Boolean)
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim();
   const currentDayMeta = daysList.find((d) => d.day === script.day);
   const zhDayTitle = `DAY ${script.day} · ${script.titleZh ?? currentDayMeta?.titleZh ?? '旅行关卡'}`;
   const maxStage = langPack.nodes.reduce((acc, n) => Math.max(acc, n.stage), 1);
@@ -1359,13 +1376,6 @@ export default function App() {
                       </button>
                     </div>
 
-                    {/* 独立弱化的氛围旁白（仅渲染 scene_note） */}
-                    {activeSceneNote && (
-                      <p className="mt-2.5 border-l-2 border-amber-300/35 pl-2.5 text-xs leading-relaxed text-slate-400 italic sm:text-sm">
-                        {activeSceneNote}
-                      </p>
-                    )}
-
                     {/* 本句大字外语与语言迷雾词流（去掉内层套框，留足横向空间给大字与注音） */}
                     <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-2 leading-relaxed">
                       {currentNode.tokens.map((token) => {
@@ -1454,14 +1464,28 @@ export default function App() {
                               </span>
                             )}
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => speakText(activeToken.text, langPack.speechLang, 0.85)}
-                            className="cursor-pointer flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-400/15 text-amber-300 transition hover:bg-amber-400/25"
-                            aria-label="重读该词"
-                          >
-                            <Volume2 className="h-4 w-4" />
-                          </button>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => speakText(activeToken.text, langPack.speechLang, 0.85)}
+                              className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-amber-400/15 text-amber-300 transition hover:bg-amber-400/25"
+                              aria-label="重读该词"
+                            >
+                              <Volume2 className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveToken(null);
+                                setActiveHotspotId(null);
+                              }}
+                              className="cursor-pointer inline-flex h-8 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+                              aria-label="返回整句翻译"
+                            >
+                              整句
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
                         </div>
 
                         {activeToken.insight && (
@@ -1472,12 +1496,35 @@ export default function App() {
                         )}
                       </div>
                     ) : (
-                      <p className="flex items-center gap-1.5 text-xs text-slate-400 sm:text-sm">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-400/80" />
-                        {sceneHotspots.length > 0
-                          ? '点画面里的实物圆点或上方词块，听发音看规律拆解'
-                          : '点击上方模糊色块拨开迷雾，或直接选择下方行动回应'}
-                      </p>
+                      <div className="space-y-1.5">
+                        {fullSentenceGloss && (
+                          <div className="flex items-baseline gap-2">
+                            <span className="shrink-0 rounded bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-bold text-amber-300">
+                              整句意思
+                            </span>
+                            <p className="text-sm font-medium text-slate-100 sm:text-base">
+                              {fullSentenceGloss}
+                            </p>
+                          </div>
+                        )}
+                        {activeSceneNote ? (
+                          <div className="flex items-baseline gap-2">
+                            <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400">
+                              场景
+                            </span>
+                            <p className="text-xs leading-relaxed text-slate-400">
+                              {activeSceneNote}
+                            </p>
+                          </div>
+                        ) : (
+                          <p className="flex items-center gap-1.5 text-xs text-slate-400 sm:text-sm">
+                            <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-400/80" />
+                            {hasUnrevealedSentenceFog
+                              ? '点上方模糊词块拨开迷雾，或点画面里的实物圆点查词'
+                              : '点任意词块可查看发音与规律拆解，或直接选择下方回应'}
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
 

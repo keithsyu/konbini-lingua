@@ -396,8 +396,9 @@
               "text": "は",
               "reading": "wa",
               "icon": "·",
-              "gloss": "（助词）",
-              "fog": false
+              "gloss": "（主题提示）",
+              "fog": false,
+              "insight": "日语主题助词，本身不单独翻译，写作「は」但读作 wa，挂在词尾表示“说到……/至于……”，用来引出这句话要讲的主角。"
             },
             {
               "id": "jp_irimasuka",

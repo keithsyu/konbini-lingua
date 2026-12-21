@@ -186,8 +186,9 @@
               "text": "は",
               "reading": "wa",
               "icon": "·",
-              "gloss": "（助词）",
-              "fog": false
+              "gloss": "（主题提示）",
+              "fog": false,
+              "insight": "日语主题助词，本身不单独翻译，写作「は」但读作 wa，挂在词尾表示“说到……/至于……”，用来引出这句话要讲的主角。"
             },
             {
               "id": "jp_kochira",
@@ -396,8 +397,9 @@
               "text": "は",
               "reading": "wa",
               "icon": "·",
-              "gloss": "（助词）",
-              "fog": false
+              "gloss": "（主题提示）",
+              "fog": false,
+              "insight": "日语主题助词，本身不单独翻译，写作「は」但读作 wa，挂在词尾表示“说到……/至于……”，用来引出这句话要讲的主角。"
             },
             {
               "id": "jp_kochiradesu",
@@ -456,8 +458,9 @@
               "text": "を",
               "reading": "o",
               "icon": "·",
-              "gloss": "（宾语助词）",
-              "fog": false
+              "gloss": "（宾语提示）",
+              "fog": false,
+              "insight": "日语宾语助词，本身不单独翻译，读作 o，挂在名词后面，提示这个词是后面动作的对象（相当于中文“把……”）。"
             },
             {
               "id": "jp_youi",
@@ -1140,8 +1143,9 @@
               "reading": "neun",
               "reading_guide": "는[neun]",
               "icon": "·",
-              "gloss": "（助词）",
-              "fog": false
+              "gloss": "（主题提示）",
+              "fog": false,
+              "insight": "韩语主题助词，本身不单独翻译，挂在词尾表示“说到……/至于……”，用来引出这句话的主角（相当于日语「は」）。前面字没有收音（如 사）时用「는」，有收音时用「은」。"
             },
             {
               "id": "kr_ijjok",
@@ -1349,8 +1353,9 @@
               "reading": "eun",
               "reading_guide": "은[eun]",
               "icon": "·",
-              "gloss": "（助词）",
-              "fog": false
+              "gloss": "（主题提示）",
+              "fog": false,
+              "insight": "韩语主题助词，本身不单独翻译，挂在词尾表示“说到……/至于……”，用来引出这句话的主角（相当于日语「は」）。前面字有收音（如 인）时用「은」，没有收音时用「는」。"
             },
             {
               "id": "kr_ijul",
