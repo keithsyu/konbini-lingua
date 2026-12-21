@@ -170,7 +170,8 @@ async def main() -> None:
     script_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     languages: dict[str, dict] = script_data.get("languages", {})
 
-    manifest: dict[str, dict[str, str]] = {}
+    manifest: dict[str, dict[str, str]] = {"_warmup": {}}
+    symbols_root = ROOT_DIR / "public" / "audio" / "symbols"
     referenced_files: set[str] = set()
     tasks: list[asyncio.Task[tuple[str, bool]]] = []
     warmup_summary: list[tuple[str, str, str, str]] = []
@@ -184,12 +185,21 @@ async def main() -> None:
         default_rate = RATE_MAP.get(lang_code, "+0%")
         manifest[speech_lang] = {}
 
-        # 1. 处理独立的热身符号音频（warmup_<lang>_<audioId>.mp3）
+        # 1. 处理独立的热身符号音频（优先映射已存在的开源真人单音 symbols/，否则直连 warmup_*.mp3，避免前端 404 探测）
         warmup_items = collect_warmup_symbols(lang_code, lang_pack)
         for filename, tts_text, char_label in warmup_items:
             out_file = OUT_DIR / filename
             referenced_files.add(filename)
-            warmup_summary.append((lang_code, char_label, tts_text, filename))
+            audio_id = filename.removeprefix(f"warmup_{lang_code}_").removesuffix(".mp3")
+
+            resolved_url = f"/audio/day1/{filename}"
+            for ext in ("mp3", "ogg", "wav"):
+                sym_file = symbols_root / lang_code / f"{audio_id}.{ext}"
+                if sym_file.is_file() and sym_file.stat().st_size > 0:
+                    resolved_url = f"/audio/symbols/{lang_code}/{audio_id}.{ext}"
+                    break
+            manifest["_warmup"][f"{lang_code}:{audio_id}"] = resolved_url
+            warmup_summary.append((lang_code, char_label, tts_text, resolved_url))
 
             if args.lang and args.lang != lang_code:
                 continue

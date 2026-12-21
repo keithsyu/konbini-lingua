@@ -1,4 +1,18 @@
 {
+  "_warmup": {
+    "jp:o": "/audio/symbols/jp/o.mp3",
+    "jp:a": "/audio/symbols/jp/a.mp3",
+    "jp:i": "/audio/symbols/jp/i.mp3",
+    "jp:ka": "/audio/symbols/jp/ka.mp3",
+    "en:s": "/audio/symbols/en/s.mp3",
+    "en:t": "/audio/symbols/en/t.mp3",
+    "en:ch": "/audio/day1/warmup_en_ch.mp3",
+    "en:ee": "/audio/day1/warmup_en_ee.mp3",
+    "kr:m": "/audio/day1/warmup_kr_m.mp3",
+    "kr:n": "/audio/day1/warmup_kr_n.mp3",
+    "kr:s": "/audio/day1/warmup_kr_s.mp3",
+    "kr:ng": "/audio/day1/warmup_kr_ng.mp3"
+  },
   "ja-JP": {
     "お水": "/audio/day1/jp_58c87a37de.mp3",
     "ありがとう！": "/audio/day1/jp_6880aa0f8a.mp3",

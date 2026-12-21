@@ -488,6 +488,77 @@ export function playAudioFile(
   playAudioCandidates([mp3Url], fallbackText, fallbackLang, rate, onEnd);
 }
 
+const preloadedWarmupUrls = new Set<string>();
+
+/** 预加载当前语言的微热身 MP3 到浏览器缓存，让手机点击零延迟出声 */
+export function preloadWarmupAudio(langCode: string, audioIds: string[]) {
+  if (typeof window === 'undefined' || audioIds.length === 0) return;
+
+  const warm = (manifest: AudioManifest | null) => {
+    const warmupMap = manifest?._warmup;
+    if (!warmupMap) return;
+    for (const rawId of audioIds) {
+      const id = rawId.trim().toLowerCase();
+      const url = warmupMap[`${langCode}:${id}`];
+      if (!url) continue;
+      const fullUrl = withBase(url);
+      if (preloadedWarmupUrls.has(fullUrl)) continue;
+      preloadedWarmupUrls.add(fullUrl);
+      try {
+        const audio = new Audio(fullUrl);
+        audio.preload = 'auto';
+        audio.load();
+      } catch {
+        // 忽略静默失败
+      }
+    }
+  };
+
+  if (audioManifest) {
+    warm(audioManifest);
+  } else {
+    preloadAudioManifest().then(warm);
+  }
+}
+
+/** 播放热身符号音频：优先查 manifest._warmup 一步直连（0 次 404），缺失时才回退 */
+export function playWarmupAudio(
+  langCode: string,
+  audioId: string,
+  fallbackText: string,
+  speechLang: string,
+  rate = 0.85,
+  onEnd?: () => void
+) {
+  const normalizedId = audioId.trim().toLowerCase();
+  const key = `${langCode}:${normalizedId}`;
+
+  const runWithManifest = (manifest: AudioManifest | null) => {
+    const mappedUrl = manifest?._warmup?.[key];
+    if (mappedUrl) {
+      playAudioCandidates([withBase(mappedUrl)], fallbackText, speechLang, rate, onEnd);
+      return;
+    }
+    playAudioCandidates(
+      [
+        withBase(`audio/symbols/${langCode}/${normalizedId}.mp3`),
+        withBase(`audio/day1/warmup_${langCode}_${normalizedId}.mp3`),
+      ],
+      fallbackText,
+      speechLang,
+      rate,
+      onEnd
+    );
+  };
+
+  if (audioManifest) {
+    runWithManifest(audioManifest);
+    return;
+  }
+
+  preloadAudioManifest().then(runWithManifest);
+}
+
 /** 统一朗读入口：优先播放预生成的本地 MP3，找不到或播放失败时回退到浏览器 speechSynthesis */
 export function speakText(
   text: string,

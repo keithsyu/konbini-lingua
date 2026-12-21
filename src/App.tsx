@@ -30,11 +30,12 @@ import type {
   WordToken,
 } from './types';
 import {
-  playAudioCandidates,
   playChoiceClick,
   playPickupPop,
   playUnlockChime,
+  playWarmupAudio,
   preloadAudioManifest,
+  preloadWarmupAudio,
   setMissingVoiceHandler,
   speakText,
   stopSpeech,
@@ -556,22 +557,11 @@ export default function App() {
     setWarmupQuizChoice(null);
   };
 
-  // 优先播放 public/audio/symbols/{lang}/ 下的开源真人单音（兼容 .mp3/.ogg/.wav），找不到再回退 edge-tts
+  // 优先查 manifest._warmup 一步直连对应音频（0 次 404：日语真人音、英语 s/t 真人音、韩语与英语 ch/ee 直连 edge-tts 清晰版）
   const handlePlayWarmupAudio = (audioId: string | undefined, fallbackText: string) => {
     if (!langPack) return;
     if (audioId) {
-      const normalizedId = audioId.trim().toLowerCase();
-      playAudioCandidates(
-        [
-          withBase(`audio/symbols/${langPack.code}/${normalizedId}.mp3`),
-          withBase(`audio/symbols/${langPack.code}/${normalizedId}.ogg`),
-          withBase(`audio/symbols/${langPack.code}/${normalizedId}.wav`),
-          withBase(`audio/day1/warmup_${langPack.code}_${normalizedId}.mp3`),
-        ],
-        fallbackText,
-        langPack.speechLang,
-        0.85
-      );
+      playWarmupAudio(langPack.code, audioId, fallbackText, langPack.speechLang, 0.85);
       return;
     }
     speakText(fallbackText, langPack.speechLang, 0.85);
@@ -616,6 +606,21 @@ export default function App() {
     });
   };
 
+  const showWarmup =
+    Boolean(langPack?.warmup) &&
+    !warmupDismissedByLang[lang] &&
+    currentNodeId === 'outside' &&
+    nodeHistory.length === 0;
+
+  // 进入微热身或切换语言时，提前预加载当前语言的 4 个热身 MP3，手机点击秒出声
+  useEffect(() => {
+    if (!showWarmup || !langPack?.warmup) return;
+    const ids = langPack.warmup.symbols
+      .map((s) => s.audioId)
+      .filter((id): id is string => Boolean(id));
+    preloadWarmupAudio(langPack.code, ids);
+  }, [showWarmup, langPack]);
+
   if (loadError) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-[#0d1021] p-6 text-slate-200">
@@ -642,12 +647,6 @@ export default function App() {
   const unlockedCount = unlockedForCurrentLang.length;
   const progressPercent =
     totalFogCount > 0 ? Math.min(100, Math.round((unlockedCount / totalFogCount) * 100)) : 0;
-
-  const showWarmup =
-    Boolean(langPack.warmup) &&
-    !warmupDismissedByLang[lang] &&
-    currentNodeId === 'outside' &&
-    nodeHistory.length === 0;
 
   const sceneHotspots = !cleanView && !isCompleted && !showWarmup ? currentNode.hotspots ?? [] : [];
   const activeSceneNote = activeToken?.scene_note?.trim() || currentNode.scene_note?.trim() || '';
