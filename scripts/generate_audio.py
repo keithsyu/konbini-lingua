@@ -26,9 +26,6 @@ from pathlib import Path
 import edge_tts
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT_DIR / "public" / "data" / "day1.json"
-OUT_DIR = ROOT_DIR / "public" / "audio" / "day1"
-MANIFEST_PATH = OUT_DIR / "manifest.json"
 
 VOICE_MAP: dict[str, str] = {
     "jp": "ja-JP-NanamiNeural",
@@ -48,8 +45,29 @@ TTS_OVERRIDE_MAP: dict[str, dict[str, str]] = {
     "jp": {
         "温めますか？": "あたためますか？",
         "は": "わ",
+        "を": "お",
         "入る": "はいる",
         "レジへ行く": "レジへいく",
+        "到着だ！": "とうちゃくだ！",
+        "到着": "とうちゃく",
+        "飛行機": "ひこうき",
+        "乗り継ぎ": "のりつぎ",
+        "入国審査へ": "にゅうこくしんさえ",
+        "入国審査はこちら。": "にゅうこくしんさはこちら。",
+        "入国審査": "にゅうこくしんさ",
+        "まっすぐ行く": "まっすぐいく",
+        "パスポートと、入国カード。": "パスポートと、にゅうこくかーど。",
+        "入国カード": "にゅうこくかーど",
+        "入国カード。": "にゅうこくかーど。",
+        "ペンを貸してください": "ペンをかしてください",
+        "準備できました": "じゅんびできました",
+        "外国人レーンはこちらです。": "がいこくじんレーンはこちらです。",
+        "外国人": "がいこくじん",
+        "日本人": "にほんじん",
+        "ここで並びますか？": "ここでならびますか？",
+        "はい、パスポートを用意してください。": "はい、パスポートをよういしてください。",
+        "用意してください。": "よういしてください。",
+        "分かりました、ありがとう！": "わかりました、ありがとう！",
     },
 }
 
@@ -157,7 +175,8 @@ async def synthesize_one(
 
 
 async def main() -> None:
-    parser = argparse.ArgumentParser(description="批量生成 Day 1 三语 MP3 音频")
+    parser = argparse.ArgumentParser(description="批量生成指定关卡的三语 MP3 音频")
+    parser.add_argument("--day", type=int, default=1, help="关卡编号，默认 1（读取 public/data/day{day}.json）")
     parser.add_argument("--force", action="store_true", help="覆盖已存在的全部 MP3 文件")
     parser.add_argument(
         "--warmup-only",
@@ -172,12 +191,17 @@ async def main() -> None:
     )
     args = parser.parse_args()
 
-    if not DATA_PATH.exists():
-        print(f"[ERROR] 找不到剧本文件: {DATA_PATH}", file=sys.stderr)
+    day = args.day
+    data_path = ROOT_DIR / "public" / "data" / f"day{day}.json"
+    out_dir = ROOT_DIR / "public" / "audio" / f"day{day}"
+    manifest_path = out_dir / "manifest.json"
+
+    if not data_path.exists():
+        print(f"[ERROR] 找不到剧本文件: {data_path}", file=sys.stderr)
         sys.exit(1)
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    script_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    script_data = json.loads(data_path.read_text(encoding="utf-8"))
     languages: dict[str, dict] = script_data.get("languages", {})
 
     manifest: dict[str, dict[str, str]] = {"_warmup": {}}
@@ -198,11 +222,11 @@ async def main() -> None:
         # 1. 处理独立的热身符号音频（优先映射已存在的开源真人单音 symbols/，否则直连 warmup_*.mp3，避免前端 404 探测）
         warmup_items = collect_warmup_symbols(lang_code, lang_pack)
         for filename, tts_text, char_label in warmup_items:
-            out_file = OUT_DIR / filename
+            out_file = out_dir / filename
             referenced_files.add(filename)
             audio_id = filename.removeprefix(f"warmup_{lang_code}_").removesuffix(".mp3")
 
-            resolved_url = f"/audio/day1/{filename}"
+            resolved_url = f"/audio/day{day}/{filename}"
             for ext in ("mp3", "ogg", "wav"):
                 sym_file = symbols_root / lang_code / f"{audio_id}.{ext}"
                 if sym_file.is_file() and sym_file.stat().st_size > 0:
@@ -235,9 +259,9 @@ async def main() -> None:
         override_map = TTS_OVERRIDE_MAP.get(lang_code, {})
         for text in collect_node_texts(lang_pack):
             filename = make_filename(lang_code, text)
-            out_file = OUT_DIR / filename
+            out_file = out_dir / filename
             referenced_files.add(filename)
-            manifest[speech_lang][text] = f"/audio/day1/{filename}"
+            manifest[speech_lang][text] = f"/audio/day{day}/{filename}"
 
             if args.lang and args.lang != lang_code:
                 continue
@@ -253,13 +277,13 @@ async def main() -> None:
             )
 
     print(
-        f"准备处理 {len(tasks)} 条音频（模式: {'仅重生成热身' if args.warmup_only else '全量检查'}，输出目录: {OUT_DIR}）..."
+        f"Day {day} 准备处理 {len(tasks)} 条音频（模式: {'仅重生成热身' if args.warmup_only else '全量检查'}，输出目录: {out_dir}）..."
     )
     results = await asyncio.gather(*tasks)
 
     # 清理不再被引用的旧热身/孤儿 mp3 缓存
     removed_orphans = 0
-    for mp3_path in OUT_DIR.glob("*.mp3"):
+    for mp3_path in out_dir.glob("*.mp3"):
         if mp3_path.name not in referenced_files:
             mp3_path.unlink()
             removed_orphans += 1
@@ -267,13 +291,13 @@ async def main() -> None:
     generated_count = sum(1 for _, created in results if created)
     skipped_count = len(results) - generated_count
 
-    MANIFEST_PATH.write_text(
+    manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
     print(
-        f"完成！新生成 {generated_count} 个 MP3，复用 {skipped_count} 个，清理旧缓存 {removed_orphans} 个。"
+        f"Day {day} 完成！新生成 {generated_count} 个 MP3，复用 {skipped_count} 个，清理旧缓存 {removed_orphans} 个。"
     )
     print("\n--- Warmup 符号音频对照 ---")
     for lang_code, char_label, tts_text, filename in warmup_summary:

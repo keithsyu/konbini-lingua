@@ -98,12 +98,18 @@ export function playChoiceClick() {
   });
 }
 
-// 本地预生成 MP3 音频清单缓存与播放器（优先播放本地 MP3，找不到或失败时回退 Web Speech API）
+// 本地预生成 MP3 音频清单缓存与播放器（按关卡 Day 隔离缓存，优先播放本地 MP3，找不到或失败时回退 Web Speech API）
 type AudioManifest = Record<string, Record<string, string>>;
 
-let audioManifest: AudioManifest | null = null;
-let manifestLoadPromise: Promise<AudioManifest | null> | null = null;
+let activeAudioDay = 1;
+const manifestByDay: Record<number, AudioManifest> = {};
+const manifestPromiseByDay: Record<number, Promise<AudioManifest | null> | undefined> = {};
 let currentAudio: HTMLAudioElement | null = null;
+
+/** 切换当前活跃关卡的音频清单编号（支持 Day 1 ~ Day N 多关卡无缝切换） */
+export function setActiveAudioDay(day: number) {
+  activeAudioDay = day;
+}
 
 /** 统一拼接 Vite BASE_URL，确保在本地、根域名及 GitHub Pages 子路径下资源均正常加载 */
 export function withBase(path: string): string {
@@ -115,26 +121,30 @@ export function withBase(path: string): string {
   return `${base.replace(/\/+$/, '')}/${normalizedPath}`;
 }
 
-/** 预加载本地 MP3 映射清单（public/audio/day1/manifest.json） */
-export function preloadAudioManifest(url = withBase('audio/day1/manifest.json')): Promise<AudioManifest | null> {
+/** 预加载指定关卡的本地 MP3 映射清单（public/audio/day{day}/manifest.json） */
+export function preloadAudioManifest(day = activeAudioDay): Promise<AudioManifest | null> {
   if (typeof window === 'undefined') return Promise.resolve(null);
-  if (audioManifest) return Promise.resolve(audioManifest);
-  if (manifestLoadPromise) return manifestLoadPromise;
+  if (manifestByDay[day]) return Promise.resolve(manifestByDay[day]);
+  const existing = manifestPromiseByDay[day];
+  if (existing) return existing;
 
-  manifestLoadPromise = fetch(url)
+  const url = withBase(`audio/day${day}/manifest.json`);
+  const promise = fetch(url)
     .then((res) => {
       if (!res.ok) return null;
       return res.json() as Promise<AudioManifest>;
     })
     .then((data) => {
       if (data && typeof data === 'object') {
-        audioManifest = data;
+        manifestByDay[day] = data;
+        return data;
       }
-      return audioManifest;
+      return null;
     })
     .catch(() => null);
 
-  return manifestLoadPromise;
+  manifestPromiseByDay[day] = promise;
+  return promise;
 }
 
 function stopCurrentAudio() {
@@ -514,14 +524,15 @@ export function preloadWarmupAudio(langCode: string, audioIds: string[]) {
     }
   };
 
-  if (audioManifest) {
-    warm(audioManifest);
+  const day = activeAudioDay;
+  if (manifestByDay[day]) {
+    warm(manifestByDay[day]);
   } else {
-    preloadAudioManifest().then(warm);
+    preloadAudioManifest(day).then(warm);
   }
 }
 
-/** 播放热身符号音频：优先查 manifest._warmup 一步直连（0 次 404），缺失时才回退 */
+/** 播放热身符号音频：优先查当前关卡 manifest._warmup 一步直连（0 次 404），缺失时才回退 */
 export function playWarmupAudio(
   langCode: string,
   audioId: string,
@@ -532,6 +543,7 @@ export function playWarmupAudio(
 ) {
   const normalizedId = audioId.trim().toLowerCase();
   const key = `${langCode}:${normalizedId}`;
+  const day = activeAudioDay;
 
   const runWithManifest = (manifest: AudioManifest | null) => {
     const mappedUrl = manifest?._warmup?.[key];
@@ -542,7 +554,7 @@ export function playWarmupAudio(
     playAudioCandidates(
       [
         withBase(`audio/symbols/${langCode}/${normalizedId}.mp3`),
-        withBase(`audio/day1/warmup_${langCode}_${normalizedId}.mp3`),
+        withBase(`audio/day${day}/warmup_${langCode}_${normalizedId}.mp3`),
       ],
       fallbackText,
       speechLang,
@@ -551,12 +563,12 @@ export function playWarmupAudio(
     );
   };
 
-  if (audioManifest) {
-    runWithManifest(audioManifest);
+  if (manifestByDay[day]) {
+    runWithManifest(manifestByDay[day]);
     return;
   }
 
-  preloadAudioManifest().then(runWithManifest);
+  preloadAudioManifest(day).then(runWithManifest);
 }
 
 /** 统一朗读入口：优先播放预生成的本地 MP3，找不到或播放失败时回退到浏览器 speechSynthesis */
@@ -632,12 +644,13 @@ export function speakText(
     }
   };
 
-  if (audioManifest) {
-    playWithManifest(audioManifest);
+  const day = activeAudioDay;
+  if (manifestByDay[day]) {
+    playWithManifest(manifestByDay[day]);
     return;
   }
 
-  preloadAudioManifest().then((loaded) => {
+  preloadAudioManifest(day).then((loaded) => {
     playWithManifest(loaded);
   });
 }

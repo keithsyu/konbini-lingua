@@ -103,9 +103,21 @@ export interface LanguagePack {
   nodes: StoryNode[];
 }
 
+export interface DayMeta {
+  day: number;
+  titleZh: string;
+  icon: string;
+  subtitle: string;
+  available: boolean;
+}
+
 export interface DayScript {
   day: number;
+  titleZh?: string;
   version: string;
+  /** 可选：物品收集条文案定制（如 Day 1 为“准备入境材料”，Day 6 为“放入购物篮”） */
+  collectLabel?: string;
+  collectHint?: string;
   languages: Record<LangCode, LanguagePack>;
 }
 

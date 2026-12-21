@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import type {
   BasketItem,
+  DayMeta,
   DayScript,
   DialogueChoice,
   LangCode,
@@ -36,6 +37,7 @@ import {
   playWarmupAudio,
   preloadAudioManifest,
   preloadWarmupAudio,
+  setActiveAudioDay,
   setMissingVoiceHandler,
   speakText,
   stopSpeech,
@@ -138,10 +140,18 @@ function loadVocabStore(): Record<string, UnlockedWordRecord> {
 }
 
 export default function App() {
+  const [daysList, setDaysList] = useState<DayMeta[]>([]);
+  const [activeDay, setActiveDay] = useState<number>(() => {
+    if (typeof window === 'undefined') return 1;
+    const raw = new URLSearchParams(window.location.search).get('day');
+    const parsed = raw ? Number.parseInt(raw, 10) : NaN;
+    return Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
+  });
+  const [dayMenuOpen, setDayMenuOpen] = useState(false);
   const [script, setScript] = useState<DayScript | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [lang, setLang] = useState<LangCode>('jp');
-  const [currentNodeId, setCurrentNodeId] = useState<string>('outside');
+  const [currentNodeId, setCurrentNodeId] = useState<string>('');
   const [nodeHistory, setNodeHistory] = useState<string[]>([]);
   const [vocabMap, setVocabMap] = useState<Record<string, UnlockedWordRecord>>(() =>
     loadVocabStore()
@@ -156,9 +166,7 @@ export default function App() {
   const [vocabOpen, setVocabOpen] = useState(false);
   const [cleanView, setCleanView] = useState(false);
   const [showReadingGuide, setShowReadingGuide] = useState(true);
-  const [warmupDismissedByLang, setWarmupDismissedByLang] = useState<
-    Partial<Record<LangCode, boolean>>
-  >({});
+  const [warmupDismissedMap, setWarmupDismissedMap] = useState<Record<string, boolean>>({});
   const [warmupQuizChoice, setWarmupQuizChoice] = useState<string | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [voiceWarning, setVoiceWarning] = useState<string | null>(null);
@@ -175,21 +183,53 @@ export default function App() {
     }
   };
 
-  // 加载离线 JSON 剧本并预加载本地 MP3 清单
+  // 加载关卡目录（Day 1 ~ Day 6）
   useEffect(() => {
-    preloadAudioManifest();
-    fetch(withBase('data/day1.json'))
+    fetch(withBase('data/days.json'))
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { days?: DayMeta[] } | null) => {
+        if (data?.days) {
+          setDaysList(data.days);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // 按当前选中关卡加载离线 JSON 剧本并预加载对应关卡的本地 MP3 清单
+  useEffect(() => {
+    let cancelled = false;
+    setLoadError(null);
+    setScript(null);
+    setActiveAudioDay(activeDay);
+    preloadAudioManifest(activeDay);
+
+    fetch(withBase(`data/day${activeDay}.json`))
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data: DayScript) => {
+        if (cancelled) return;
         setScript(data);
+        const firstNodeId = data.languages[lang]?.nodes[0]?.id ?? data.languages.jp?.nodes[0]?.id ?? '';
+        setCurrentNodeId(firstNodeId);
+        setNodeHistory([]);
+        setBasketKeys([]);
+        setActiveToken(null);
+        setActiveHotspotId(null);
+        setExpandedChoiceId(null);
+        setHotspotAlert(false);
+        setWarmupQuizChoice(null);
       })
       .catch((err) => {
+        if (cancelled) return;
         setLoadError(err instanceof Error ? err.message : '加载剧本失败');
       });
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeDay]);
 
   // 持久化个人词库账本到 localStorage
   useEffect(() => {
@@ -553,8 +593,19 @@ export default function App() {
   const handleCompleteWarmup = () => {
     playChoiceClick();
     stopSpeech();
-    setWarmupDismissedByLang((prev) => ({ ...prev, [lang]: true }));
+    setWarmupDismissedMap((prev) => ({ ...prev, [`${activeDay}:${lang}`]: true }));
     setWarmupQuizChoice(null);
+  };
+
+  const handleSelectDay = (nextDay: number) => {
+    setDayMenuOpen(false);
+    if (nextDay === activeDay) return;
+    clearTransitionTimer();
+    stopSpeech();
+    setSpeaking(false);
+    setVoiceWarning(null);
+    playChoiceClick();
+    setActiveDay(nextDay);
   };
 
   // 优先查 manifest._warmup 一步直连对应音频（0 次 404：日语真人音、英语 s/t 真人音、韩语与英语 ch/ee 直连 edge-tts 清晰版）
@@ -586,7 +637,8 @@ export default function App() {
     stopSpeech();
     setSpeaking(false);
     playChoiceClick();
-    setCurrentNodeId('outside');
+    const firstNodeId = langPack?.nodes[0]?.id ?? '';
+    setCurrentNodeId(firstNodeId);
     setNodeHistory([]);
     setBasketKeys([]);
     setActiveToken(null);
@@ -606,10 +658,12 @@ export default function App() {
     });
   };
 
+  const firstNodeIdOfPack = langPack?.nodes[0]?.id ?? '';
+  const warmupKey = `${activeDay}:${lang}`;
   const showWarmup =
     Boolean(langPack?.warmup) &&
-    !warmupDismissedByLang[lang] &&
-    currentNodeId === 'outside' &&
+    !warmupDismissedMap[warmupKey] &&
+    currentNodeId === firstNodeIdOfPack &&
     nodeHistory.length === 0;
 
   // 进入微热身或切换语言时，提前预加载当前语言的 4 个热身 MP3，手机点击秒出声
@@ -650,7 +704,15 @@ export default function App() {
 
   const sceneHotspots = !cleanView && !isCompleted && !showWarmup ? currentNode.hotspots ?? [] : [];
   const activeSceneNote = activeToken?.scene_note?.trim() || currentNode.scene_note?.trim() || '';
-  const zhDayTitle = `DAY ${script.day} · 深夜便利店`;
+  const currentDayMeta = daysList.find((d) => d.day === script.day);
+  const zhDayTitle = `DAY ${script.day} · ${script.titleZh ?? currentDayMeta?.titleZh ?? '旅行关卡'}`;
+  const maxStage = langPack.nodes.reduce((acc, n) => Math.max(acc, n.stage), 1);
+  const stageList = Array.from({ length: maxStage }, (_, i) => i + 1);
+  const collectLabel = script.collectLabel ?? '点画面里的货架商品放入购物篮';
+  const collectHint =
+    script.collectHint ?? '点上方画面里的必备物品，听发音并加入清单';
+  const collectDoneBadge = script.day === 6 ? '已入篮 ✓' : '已备齐 ✓';
+  const collectAddBadge = script.day === 6 ? '+ 放入篮' : '+ 备齐';
 
   return (
     <div
@@ -674,16 +736,30 @@ export default function App() {
             </button>
           )}
 
-          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              playChoiceClick();
+              setDayMenuOpen((open) => !open);
+            }}
+            title="切换关卡（Day 1 ~ Day 6）"
+            className="cursor-pointer flex min-w-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 transition hover:border-amber-300/45 hover:bg-white/[0.08] sm:gap-2 sm:px-3"
+          >
             <span className="shrink-0 text-base leading-none sm:text-lg" aria-hidden="true">
-              {currentNode.stageIcon}
+              {currentDayMeta?.icon ?? currentNode.stageIcon}
             </span>
             <span className="truncate text-xs font-bold tracking-wide text-amber-200 sm:text-sm">
               {zhDayTitle}
             </span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 shrink-0 text-amber-300/80 transition-transform ${
+                dayMenuOpen ? 'rotate-180' : ''
+              }`}
+            />
             {!showWarmup && (
               <div className="hidden items-center gap-1 lg:flex" aria-label="场景进度">
-                {[1, 2, 3, 4].map((s) => (
+                {stageList.map((s) => (
                   <span
                     key={s}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
@@ -697,7 +773,7 @@ export default function App() {
                 ))}
               </div>
             )}
-          </div>
+          </button>
         </div>
 
         {/* 右侧：紧凑单行工具组（三语切换 + 注音开关 + 词库 + 桌面纯享） */}
@@ -965,7 +1041,7 @@ export default function App() {
                         onClick={handleCompleteWarmup}
                         className="cursor-pointer inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition hover:brightness-110"
                       >
-                        进入深夜便利店
+                        开始 {zhDayTitle}
                         <ChevronRight className="h-4 w-4" />
                       </button>
                     )}
@@ -1120,7 +1196,7 @@ export default function App() {
                             </span>
                             {hotspot.addToBasket && (
                               <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-semibold text-emerald-300">
-                                {isInBasket ? '已入篮 ✓' : '+ 放入篮'}
+                                {isInBasket ? collectDoneBadge : collectAddBadge}
                               </span>
                             )}
                           </div>
@@ -1261,7 +1337,7 @@ export default function App() {
                           {currentNode.speaker}
                         </span>
                         <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                          Stage {currentNode.stage} / 4 · {langPack.label}
+                          Stage {currentNode.stage} / {maxStage} · {langPack.label}
                         </span>
                       </div>
 
@@ -1419,7 +1495,7 @@ export default function App() {
                       <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                         <span className="flex items-center gap-1.5 font-semibold text-slate-200">
                           <ShoppingBasket className="h-4 w-4 text-amber-300" />
-                          点画面里的货架商品放入购物篮
+                          {collectLabel}
                         </span>
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
@@ -1464,9 +1540,7 @@ export default function App() {
                           })}
                         </div>
                       ) : (
-                        <p className="mt-1.5 text-xs text-slate-400">
-                          点上方货架的 🍙 饭团、💧 水 或 🍱 便当，听发音并放入购物篮
-                        </p>
+                        <p className="mt-1.5 text-xs text-slate-400">{collectHint}</p>
                       )}
                     </div>
                   )}
@@ -1594,6 +1668,81 @@ export default function App() {
         </div>
       )}
 
+      {/* 章节切换抽屉（Day 1 ~ Day 6 完整落地路线图） */}
+      {dayMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 flex justify-start bg-black/60 backdrop-blur-sm"
+          onClick={() => setDayMenuOpen(false)}
+        >
+          <aside
+            className="flex h-full w-full max-w-sm flex-col border-r border-white/15 bg-[#0f1328]/95 p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <h3 className="text-base font-bold text-white">✈️ 异国落地 6 天主线</h3>
+                <p className="mt-0.5 text-xs text-slate-400">
+                  从下飞机到深夜便利店，随时切换已上线关卡
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDayMenuOpen(false)}
+                className="cursor-pointer rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 flex-1 space-y-2.5 overflow-y-auto pr-1">
+              {daysList.map((d) => {
+                const isCurrent = d.day === activeDay;
+                return (
+                  <button
+                    key={d.day}
+                    type="button"
+                    disabled={!d.available}
+                    onClick={() => d.available && handleSelectDay(d.day)}
+                    className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-3.5 py-3 text-left transition ${
+                      isCurrent
+                        ? 'border-amber-300/60 bg-amber-400/15 text-white'
+                        : d.available
+                        ? 'cursor-pointer border-white/10 bg-white/[0.04] text-slate-200 hover:border-amber-300/40 hover:bg-white/[0.08]'
+                        : 'cursor-not-allowed border-white/5 bg-white/[0.02] text-slate-500 opacity-65'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-xl">
+                        {d.icon}
+                      </span>
+                      <div>
+                        <div className="flex items-center gap-2 text-sm font-bold">
+                          <span>
+                            DAY {d.day} · {d.titleZh}
+                          </span>
+                          {isCurrent && (
+                            <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-slate-950">
+                              当前
+                            </span>
+                          )}
+                          {!d.available && (
+                            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-400">
+                              制作中
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-xs text-slate-400">{d.subtitle}</p>
+                      </div>
+                    </div>
+                    {d.available && <ChevronRight className="h-4 w-4 shrink-0 text-amber-300/80" />}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+        </div>
+      )}
+
       {/* 个人词库账本抽屉 */}
       {vocabOpen && (
         <div
@@ -1611,7 +1760,7 @@ export default function App() {
                   已点亮词库 · {langPack.label}
                 </h3>
                 <p className="mt-0.5 text-xs text-slate-400">
-                  已解锁 {unlockedCount} / {totalFogCount} 个 Day 1 核心词（自动保存在本地）
+                  已解锁 {unlockedCount} / {totalFogCount} 个核心词（自动保存在本地）
                 </p>
               </div>
               <button
