@@ -43,10 +43,13 @@ RATE_MAP: dict[str, str] = {
     "kr": "-8%",
 }
 
-# 少数多音汉字/容易被 TTS 误读的词条：仅覆盖送入 TTS 引擎的发音文本，不影响界面显示与 manifest key
+# 少数多音汉字/助词单读容易被 TTS 误读的词条：仅覆盖送入 TTS 引擎的发音文本，不影响界面显示与 manifest key
 TTS_OVERRIDE_MAP: dict[str, dict[str, str]] = {
     "jp": {
         "温めますか？": "あたためますか？",
+        "は": "わ",
+        "入る": "はいる",
+        "レジへ行く": "レジへいく",
     },
 }
 
