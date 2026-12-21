@@ -839,19 +839,27 @@ export default function App() {
                 {langPack.warmup.symbols.map((sym) => (
                   <div
                     key={sym.char}
-                    className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121730]/85 p-4 transition hover:border-amber-300/40"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      handlePlayWarmupAudio(
+                        sym.audioId,
+                        sym.ttsText ?? sym.speechText ?? sym.char
+                      )
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
                         handlePlayWarmupAudio(
                           sym.audioId,
                           sym.ttsText ?? sym.speechText ?? sym.char
-                        )
+                        );
                       }
-                      className="group cursor-pointer flex items-start gap-3.5 text-left"
-                      title="点击听符号发音"
-                    >
+                    }}
+                    title="点击卡片任意位置听符号发音"
+                    className="group cursor-pointer flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121730]/85 p-4 text-left transition hover:border-amber-300/45 hover:bg-[#161d3b] active:scale-[0.99]"
+                  >
+                    <div className="flex w-full items-start gap-3.5">
                       <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-amber-300/35 bg-amber-400/15 text-2xl font-extrabold text-amber-200 transition group-hover:scale-105 group-hover:bg-amber-400/25">
                         {sym.char}
                       </span>
@@ -866,13 +874,16 @@ export default function App() {
                           {sym.mnemonic}
                         </p>
                       </div>
-                    </button>
+                    </div>
 
                     <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-xs">
                       <span className="text-slate-400">本关例词</span>
                       <button
                         type="button"
-                        onClick={() => speakText(sym.exampleWord, langPack.speechLang, 0.88)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          speakText(sym.exampleWord, langPack.speechLang, 0.88);
+                        }}
                         className="cursor-pointer inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1 font-semibold text-slate-100 transition hover:bg-amber-400/20 hover:text-amber-200"
                       >
                         <span>{sym.exampleWord}</span>
